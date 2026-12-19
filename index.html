@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brothers Ltd. — Weekly Bookkeeping</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #111312;
+      color: #F5F7F6;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2D3530; border-radius: 9999px; }
+
+    /* Dark Mode — Dark Charcoal #111312 + Border 1px #262B28 + Forest Green #2D6A4F */
+    html.dark body { background-color: #111312; color: #F5F7F6; }
+    html.dark header {
+      background: rgba(17, 19, 18, 0.94) !important;
+      border-color: #262B28 !important;
+    }
+    html.dark aside {
+      background: #171A18 !important;
+      border-color: #262B28 !important;
+      color: #F5F7F6 !important;
+    }
+    html.dark .surface-card,
+    html.dark .bg-\[\#0f131a\] {
+      background: #171A18 !important;
+      border-color: #262B28 !important;
+      color: #F5F7F6 !important;
+    }
+    html.dark .surface-sub,
+    html.dark .bg-\[\#0a0c10\] {
+      background: #111312 !important;
+      border-color: #262B28 !important;
+      color: #F5F7F6 !important;
+    }
+    html.dark .bg-emerald-600 { background-color: #2D6A4F !important; }
+    html.dark .bg-emerald-600:hover { background-color: #245640 !important; }
+    html.dark .text-emerald-400, html.dark .text-emerald-300 { color: #8FD6B3 !important; }
+    html.dark .text-slate-300, html.dark .text-slate-400 { color: #B4BFB7 !important; }
+    html.dark .text-slate-500 { color: #94A399 !important; }
+    html.dark .text-white, html.dark .text-slate-100, html.dark .text-slate-200 { color: #F5F7F6 !important; }
+    html.dark .border-emerald-500\/40 { border-color: rgba(45, 106, 79, 0.65) !important; }
+    html.dark .shadow-2xl, html.dark .shadow-lg { box-shadow: none !important; }
+
+    /* Light Mode — Warm Off-White #F7F8F6 + Border 1px #E3E6E2 + Forest Green #2D6A4F */
+    html:not(.dark) body { background-color: #F7F8F6; color: #111412; }
+    html:not(.dark) header {
+      background: rgba(247, 248, 246, 0.94) !important;
+      border-color: #E3E6E2 !important;
+    }
+    html:not(.dark) aside {
+      background: #FFFFFF !important;
+      border-color: #E3E6E2 !important;
+      color: #111412 !important;
+    }
+    html:not(.dark) .surface-card,
+    html:not(.dark) .bg-\[\#0f131a\] {
+      background: #FFFFFF !important;
+      border-color: #E3E6E2 !important;
+      color: #111412 !important;
+    }
+    html:not(.dark) .surface-sub,
+    html:not(.dark) .bg-\[\#0a0c10\] {
+      background: #F7F8F6 !important;
+      border-color: #E3E6E2 !important;
+      color: #111412 !important;
+    }
+    html:not(.dark) .bg-emerald-600 { background-color: #2D6A4F !important; color: #FFFFFF !important; }
+    html:not(.dark) .bg-emerald-600:hover { background-color: #245640 !important; }
+    html:not(.dark) .text-white { color: #111412 !important; }
+    html:not(.dark) .bg-emerald-600.text-white,
+    html:not(.dark) .bg-emerald-600 .text-white { color: #FFFFFF !important; }
+    html:not(.dark) .text-slate-100, html:not(.dark) .text-slate-200 { color: #111412 !important; }
+    html:not(.dark) .text-slate-300, html:not(.dark) .text-slate-400 { color: #4A544D !important; }
+    html:not(.dark) .text-slate-500 { color: #5C665F !important; }
+    html:not(.dark) .text-emerald-300, html:not(.dark) .text-emerald-400 { color: #1E5039 !important; }
+    html:not(.dark) .text-rose-300, html:not(.dark) .text-rose-400 { color: #9F3A38 !important; }
+    html:not(.dark) .text-amber-300, html:not(.dark) .text-amber-400 { color: #8A4B08 !important; }
+    html:not(.dark) .text-sky-300, html:not(.dark) .text-sky-400 { color: #1E5A7A !important; }
+    html:not(.dark) .text-violet-300, html:not(.dark) .text-violet-400 { color: #4A4A7A !important; }
+    html:not(.dark) input, html:not(.dark) select, html:not(.dark) textarea {
+      background-color: #FFFFFF !important;
+      color: #111412 !important;
+      border-color: #D3D8D3 !important;
+    }
+    html:not(.dark) input:focus, html:not(.dark) select:focus, html:not(.dark) textarea:focus {
+      outline: none;
+      border-color: #2D6A4F !important;
+      box-shadow: 0 0 0 2px rgba(45, 106, 79, 0.14);
+    }
+    html:not(.dark) ::placeholder { color: #6E7871 !important; }
+    html:not(.dark) .bg-slate-800 { background-color: #ECEFEA !important; }
+    html:not(.dark) .bg-slate-900 { background-color: #FFFFFF !important; }
+    html:not(.dark) .bg-slate-950, html:not(.dark) .bg-slate-950\/60, html:not(.dark) .bg-slate-950\/70 { background-color: #F7F8F6 !important; }
+    html:not(.dark) .border-slate-800, html:not(.dark) .border-slate-700 { border-color: #E3E6E2 !important; }
+    html:not(.dark) .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]) { border-color: #E3E6E2 !important; }
+    html:not(.dark) tr:hover { background-color: rgba(45, 106, 79, 0.04) !important; }
+    html:not(.dark) .shadow-2xl, html:not(.dark) .shadow-lg { box-shadow: none !important; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #CFD4CF; }
+
+    html.dark .adaptive-logo { filter: invert(1) brightness(1.15); }
+    html:not(.dark) .adaptive-logo { filter: none; }
+    .logo-subtle-btn {
+      font-size: 10px;
+      line-height: 1;
+      color: #94A399;
+      background: transparent;
+      border: 0;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .logo-subtle-btn:hover { color: #F5F7F6; background: rgba(180, 191, 183, 0.12); }
+    html:not(.dark) .logo-subtle-btn { color: #5C665F; }
+    html:not(.dark) .logo-subtle-btn:hover { color: #111412; background: rgba(17, 20, 18, 0.06); }
+    .active-unit-pill {
+      background: rgba(45, 106, 79, 0.22) !important;
+      border-color: rgba(45, 106, 79, 0.65) !important;
+      color: #F5F7F6 !important;
+    }
+    html:not(.dark) .active-unit-pill {
+      background: #2D6A4F !important;
+      border-color: #2D6A4F !important;
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) .active-unit-pill * { color: #F7F8F6 !important; }
+  </style>
+</head>
+<body class="min-h-screen flex antialiased">
+
+  <!-- SIDEBAR -->
+  <aside id="appSidebar" class="w-64 shrink-0 bg-[#171A18] border-r border-slate-800 flex flex-col justify-between transition-all duration-200 z-40 fixed lg:sticky top-0 h-screen overflow-y-auto -translate-x-full lg:translate-x-0">
+    <div class="p-4 space-y-5">
+      <!-- Brand + Adaptive Logo -->
+      <div class="space-y-2 pb-3 border-b border-slate-800">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarLogoFrame" class="h-9 min-w-[2.25rem] max-w-[10rem] overflow-hidden flex items-center justify-center text-white font-semibold shrink-0 transition-all">
+              <span id="sidebarLogoFallback" class="text-[11px] font-bold tracking-tight px-2 py-1.5 rounded-md bg-emerald-600 text-white">BL</span>
+              <img id="sidebarLogoImg" src="" alt="Logo" class="hidden adaptive-logo h-full w-auto max-w-full object-contain bg-transparent" />
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-white truncate">Brothers Ltd.</div>
+              <div id="sidebarCycleText" class="text-[11px] text-slate-400 font-medium truncate">Week #1 · Active</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer" aria-label="Close Sidebar">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-0.5 text-[10px]">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="document.getElementById('logoFileInput').click()" class="logo-subtle-btn cursor-pointer">Change logo</button>
+            <button type="button" id="removeLogoBtn" onclick="removeCustomLogo()" class="hidden logo-subtle-btn hover:!text-rose-400 cursor-pointer">Remove</button>
+          </div>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-slate-500">Scale</span>
+            <input type="range" id="logoSizeRange" min="70" max="150" step="5" value="100" oninput="handleLogoSizeChange(this.value)" class="w-14 h-1 accent-[#2D6A4F] cursor-pointer" />
+            <span id="logoSizeLabel" class="font-mono-num text-slate-500 w-7 text-right">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi Unit -->
+      <div class="space-y-1.5">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-2">Business Units</div>
+        <nav id="sidebarWindowNav" class="space-y-1"></nav>
+        <button type="button" onclick="openUnitModal()" class="w-full mt-1 py-2 px-2.5 rounded-lg border border-dashed border-slate-700 hover:border-[#2D6A4F] text-xs font-medium text-slate-400 hover:text-emerald-400 flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          Add Unit
+        </button>
+      </div>
+
+      <!-- Siklus & Arsip -->
+      <div class="surface-sub bg-[#111312] rounded-lg border border-slate-800 p-3 space-y-2">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="font-semibold text-slate-300">Cycle &amp; Archive</span>
+          <span id="sidebarArchiveCount" class="font-mono-num text-slate-500">0 archived</span>
+        </div>
+        <button type="button" onclick="openCloseWeekModal()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer">
+          Close Week
+        </button>
+      </div>
+
+      <!-- Sistem & Utilitas -->
+      <div class="space-y-0.5">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-2 mb-1">System</div>
+        <button type="button" onclick="openWebhookModal()" class="w-full py-1.5 px-2.5 rounded-lg hover:bg-slate-800/70 text-slate-300 text-xs font-medium flex items-center gap-2 text-left transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Discord Webhook
+        </button>
+        <button type="button" onclick="openOpeningModal()" class="w-full py-1.5 px-2.5 rounded-lg hover:bg-slate-800/70 text-slate-300 text-xs font-medium flex items-center gap-2 text-left transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          Unit Opening Balances
+        </button>
+        <button type="button" onclick="exportWeeklyExcelXML()" class="w-full py-1.5 px-2.5 rounded-lg hover:bg-slate-800/70 text-slate-300 text-xs font-medium flex items-center gap-2 text-left transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          Export Excel (.xls)
+        </button>
+        <button type="button" onclick="exportFullBackupJSON()" class="w-full py-1.5 px-2.5 rounded-lg hover:bg-slate-800/70 text-slate-300 text-xs font-medium flex items-center gap-2 text-left transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Backup Data (.json)
+        </button>
+        <button type="button" onclick="triggerImportBackupJSON()" class="w-full py-1.5 px-2.5 rounded-lg hover:bg-slate-800/70 text-slate-300 text-xs font-medium flex items-center gap-2 text-left transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          Restore Data (.json)
+        </button>
+        <input type="file" id="logoFileInput" accept="image/png,image/svg+xml,image/webp" onchange="handleLogoUpload(event)" class="hidden" />
+        <input type="file" id="importJsonFileInput" accept=".json,application/json" onchange="handleImportBackupJSON(event)" class="hidden" />
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
+      <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]"></span>LocalStorage</span>
+      <button type="button" onclick="toggleThemeMode()" id="themeToggleBtn" class="px-2 py-1 rounded-md border border-slate-700 bg-slate-800 text-slate-300 font-medium cursor-pointer">Light Mode</button>
+    </div>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-[#111312]/90 backdrop-blur border-b border-slate-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="toggleSidebar()" class="p-1.5 rounded-lg border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300 cursor-pointer" title="Toggle Sidebar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="min-w-0">
+          <h1 id="mainHeaderTitle" class="text-sm sm:text-base font-semibold text-white leading-tight truncate">Brothers Ltd. — Consolidation</h1>
+          <p id="mainHeaderSub" class="text-[11px] text-slate-400 truncate">Week #1</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="weekCycleSelector" onchange="handleCycleSelectChange()" class="rounded-lg bg-slate-900 border border-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 cursor-pointer"></select>
+        <button type="button" onclick="popOutCurrentWindow()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Pop-out
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto space-y-5">
+      <!-- Banner Arsip -->
+      <div id="archivedWeekBanner" class="hidden rounded-lg border border-amber-500/40 bg-amber-950/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="archivedWeekText" class="text-amber-300 font-medium">You are viewing an archived week (locked).</span>
+        <button type="button" onclick="switchToActiveWeek()" class="px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-semibold cursor-pointer">Back to Active</button>
+      </div>
+
+      <!-- Filter Tanggal & Mode Saldo Awal -->
+      <section class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-medium text-slate-400">Range</span>
+          <input type="date" id="filterStartDate" onchange="renderAll()" class="rounded-md bg-[#0a0c10] border border-slate-800 px-2 py-1 text-xs text-white" />
+          <span class="text-slate-500">to</span>
+          <input type="date" id="filterEndDate" onchange="renderAll()" class="rounded-md bg-[#0a0c10] border border-slate-800 px-2 py-1 text-xs text-white" />
+          <button type="button" onclick="showAllDates()" class="px-2.5 py-1 rounded-md border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300 font-medium cursor-pointer">All</button>
+          <button type="button" onclick="resetCurrentWeekRange()" class="px-2.5 py-1 rounded-md border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400 font-medium cursor-pointer">Reset</button>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <span class="text-slate-500 mr-1">Opening Balance:</span>
+          <button type="button" id="modeCarryBtn" onclick="setOpeningMode('carryover')" class="px-2.5 py-1 rounded-md font-medium cursor-pointer">Carry-Over</button>
+          <button type="button" id="modeManualBtn" onclick="setOpeningMode('manual')" class="px-2.5 py-1 rounded-md font-medium cursor-pointer">Manual</button>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- VIEW A: KONSOLIDASI GRUP (BROTHERS LTD.)                        -->
+      <!-- =============================================================== -->
+      <div id="consolidationView" class="space-y-5">
+        <!-- Toolbar Aksi Ringkas (Satu Baris) -->
+        <section class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onclick="openGroupEmployeeModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Group Staff
+          </button>
+          <button type="button" onclick="openSalaryInvoiceModal(HOLDING_EMP_ID)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path stroke-linecap="round" d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            Salary Invoice
+          </button>
+          <button type="button" onclick="openOpeningModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            Unit Opening Balances
+          </button>
+          <button type="button" onclick="openWebhookModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            Webhook
+          </button>
+        </section>
+
+        <!-- 5 KPI Grup -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4">
+            <div class="text-[11px] font-medium text-slate-400">Group Opening Balance</div>
+            <div id="grpOpeningBalance" class="text-lg font-semibold font-mono-num text-white mt-1">$0.00</div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4">
+            <div class="text-[11px] font-medium text-slate-400">Total Income (+)</div>
+            <div id="grpIncome" class="text-lg font-semibold font-mono-num text-emerald-400 mt-1">$0.00</div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4">
+            <div class="text-[11px] font-medium text-slate-400">Total Expenses (-)</div>
+            <div id="grpExpense" class="text-lg font-semibold font-mono-num text-rose-400 mt-1">$0.00</div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4">
+            <div class="text-[11px] font-medium text-slate-400">Holding Profit Transfer</div>
+            <div id="grpHoldingProfit" class="text-lg font-semibold font-mono-num text-white mt-1">$0.00</div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-emerald-500/40 p-4">
+            <div class="text-[11px] font-medium text-emerald-400">Group Closing Balance</div>
+            <div id="grpClosingCash" class="text-lg font-semibold font-mono-num text-white mt-1">$0.00</div>
+          </div>
+        </section>
+
+        <!-- Grafik Tren Revenue & Profit Mingguan -->
+        <section class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-white">Weekly Revenue &amp; Profit Trend</h2>
+              <p class="text-[11px] text-slate-400">Comparison of Revenue and Net Cashflow per week</p>
+            </div>
+            <div id="weeklyTrendBadge" class="text-xs font-semibold font-mono-num text-slate-300"></div>
+          </div>
+          <div id="weeklyRevenueChartContainer" class="surface-sub bg-[#0a0c10] rounded-lg border border-slate-800 p-4 min-h-[190px] flex items-center justify-center"></div>
+        </section>
+
+        <!-- Statistik Pegawai Grup -->
+        <section class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Group Staff Statistics</h3>
+              <p class="text-[11px] text-slate-400">Standard trend chart from Non-Monetary Items in Salary Invoices</p>
+            </div>
+            <button type="button" onclick="openGroupEmployeeModal()" class="px-3 py-1.5 rounded-md border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium cursor-pointer">Manage Staff</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="surface-sub bg-[#0a0c10] border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+                  <th class="py-2.5 px-4 font-medium">Employee</th>
+                  <th class="py-2.5 px-4 font-medium text-right">Performance</th>
+                </tr>
+              </thead>
+              <tbody id="groupEmpStatsBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Kas Perusahaan Induk -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-5 surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-5">
+            <h3 class="text-sm font-semibold text-white mb-3">Brothers Ltd. Cash Entry</h3>
+            <form id="holdingTxForm" onsubmit="handleHoldingTxSubmit(event)" class="space-y-3 text-xs">
+              <input type="hidden" id="editHoldingTxId" />
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-htype="income" onclick="selectHoldingTxType('income')" class="holding-type-btn py-2 rounded-lg font-medium border cursor-pointer">+ Income</button>
+                <button type="button" data-htype="expense" onclick="selectHoldingTxType('expense')" class="holding-type-btn py-2 rounded-lg font-medium border cursor-pointer">- Expense</button>
+              </div>
+              <input type="hidden" id="holdingTxType" value="income" />
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-[10px] font-medium text-slate-400 uppercase">Date</label>
+                    <div class="flex gap-1.5 text-[10px]">
+                      <button type="button" onclick="setQuickDate('holdingTxDate',0)" class="text-emerald-400 hover:underline cursor-pointer">Today</button>
+                      <button type="button" onclick="setQuickDate('holdingTxDate',-1)" class="text-slate-400 hover:underline cursor-pointer">Yesterday</button>
+                    </div>
+                  </div>
+                  <input type="date" id="holdingTxDate" required class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-medium text-slate-400 uppercase mb-1">Ref. No.</label>
+                  <input type="text" id="holdingTxRef" required class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 font-mono-num text-white" />
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[10px] font-medium text-slate-400 uppercase">Category</label>
+                  <button type="button" onclick="toggleHoldingCustomCategoryBox()" class="text-[10px] font-medium text-emerald-400 cursor-pointer">+ Custom Category</button>
+                </div>
+                <select id="holdingTxCategory" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white"></select>
+                <div id="holdingCustomCategoryBox" class="hidden mt-2 flex gap-1.5">
+                  <input type="text" id="newHoldingCustomCatInput" placeholder="New category name..." class="flex-1 rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-1.5 text-white" />
+                  <button type="button" onclick="addHoldingCustomCategory()" class="px-3 rounded-lg bg-emerald-600 text-white font-medium cursor-pointer">Add</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-400 uppercase mb-1">Note (Optional)</label>
+                <input type="text" id="holdingTxNote" placeholder="Auto-numbered #1, #2 if repeated" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-400 uppercase mb-1">Amount ($ USD) — Supports 10*55</label>
+                <input type="text" id="holdingTxAmount" required placeholder="0.00 or 10*55" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 text-sm font-semibold font-mono-num text-white" />
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  <button type="button" onclick="addPresetAmount('holdingTxAmount',100)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$100</button>
+                  <button type="button" onclick="addPresetAmount('holdingTxAmount',500)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$500</button>
+                  <button type="button" onclick="addPresetAmount('holdingTxAmount',1000)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$1,000</button>
+                  <button type="button" onclick="addPresetAmount('holdingTxAmount',5000)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$5,000</button>
+                </div>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="submit" id="submitHoldingTxBtn" class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition cursor-pointer">Save Holding Cash</button>
+                <button type="button" id="cancelHoldingEditBtn" onclick="resetHoldingForm()" class="hidden px-3 py-2.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 font-medium cursor-pointer">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7 surface-card bg-[#0f131a] rounded-lg border border-slate-800 overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-white">Brothers Ltd. Cash Ledger</h3>
+              <span id="holdingNetSummary" class="text-xs font-semibold font-mono-num text-emerald-400">Net: $0.00</span>
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="surface-sub bg-[#0a0c10] border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+                    <th class="py-2.5 px-3 font-medium">Date</th>
+                    <th class="py-2.5 px-3 font-medium">Ref</th>
+                    <th class="py-2.5 px-3 font-medium">Category &amp; Description</th>
+                    <th class="py-2.5 px-3 font-medium text-right">In</th>
+                    <th class="py-2.5 px-3 font-medium text-right">Out</th>
+                    <th class="py-2.5 px-3 font-medium text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="holdingTableBody" class="divide-y divide-slate-800/70"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- VIEW B: UNIT USAHA                                              -->
+      <!-- =============================================================== -->
+      <div id="unitCashflowView" class="hidden space-y-5">
+        <!-- Toolbar Aksi Ringkas Unit -->
+        <section class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onclick="scrollToEl('unitCashflowSection')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            Ledger
+          </button>
+          <button type="button" onclick="openEmployeeModal(activeWindowId)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Staff List
+          </button>
+          <button type="button" onclick="openSalaryInvoiceModal(activeWindowId)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path stroke-linecap="round" d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            Salary Invoice
+          </button>
+          <button type="button" onclick="sendDailyRecapToDiscord(activeWindowId)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Discord Recap
+          </button>
+          <button type="button" onclick="openUnitModal(activeWindowId)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-800 bg-[#0f131a] hover:bg-slate-800/80 text-slate-200 font-medium transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Edit Unit
+          </button>
+        </section>
+
+        <!-- 4 KPI Unit -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4">
+            <div class="text-[11px] font-medium text-slate-400">Unit Opening Balance</div>
+            <div id="unitKpiOpening" class="text-xl font-semibold font-mono-num text-white mt-1">$0.00</div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4">
+            <div class="text-[11px] font-medium text-slate-400">Cash In (+)</div>
+            <div id="unitKpiIncome" class="text-xl font-semibold font-mono-num text-emerald-400 mt-1">$0.00</div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4">
+            <div class="text-[11px] font-medium text-slate-400">Cash Out (-)</div>
+            <div id="unitKpiExpense" class="text-xl font-semibold font-mono-num text-rose-400 mt-1">$0.00</div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-emerald-500/40 p-4">
+            <div class="text-[11px] font-medium text-emerald-400">Unit Closing Balance</div>
+            <div id="unitKpiClosing" class="text-xl font-semibold font-mono-num text-white mt-1">$0.00</div>
+          </div>
+        </section>
+
+        <!-- Deposit Cargo & Laba -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4 space-y-2">
+            <div class="flex justify-between text-xs font-medium">
+              <span class="text-slate-300">Cargo Maintenance Deposit</span>
+              <span id="unitDepositText" class="font-mono-num text-white">$0 / $0</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="unitDepositBar" class="h-full bg-[#2D6A4F] transition-all" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-4 flex items-center justify-between text-xs">
+            <div>
+              <div class="font-medium text-slate-400">Profit Transfer to Holding</div>
+              <div id="unitHoldingTotalText" class="text-base font-semibold font-mono-num text-white mt-0.5">$0.00</div>
+            </div>
+            <div class="text-right">
+              <div class="font-medium text-slate-400">Operating Profit</div>
+              <div id="unitOpProfitText" class="text-base font-semibold font-mono-num text-emerald-400 mt-0.5">$0.00</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistik Pegawai Unit -->
+        <section class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="unitEmpStatsTitle" class="text-sm font-semibold text-white">Unit Staff Statistics</h3>
+              <p id="unitEmpStatsSub" class="text-[11px] text-slate-400">Standard trend chart from Non-Monetary Items in Salary Invoices</p>
+            </div>
+            <button type="button" onclick="openEmployeeModal(activeWindowId)" class="px-3 py-1.5 rounded-md border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium cursor-pointer">Manage Staff</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="surface-sub bg-[#0a0c10] border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+                  <th class="py-2.5 px-4 font-medium">Employee</th>
+                  <th class="py-2.5 px-4 font-medium text-right">Performance</th>
+                </tr>
+              </thead>
+              <tbody id="unitEmpStatsBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Form Input & Grafik Harian -->
+        <section id="unitCashflowSection" class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-5 surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="formTitle" class="text-sm font-semibold text-white">Daily Cashflow Entry</h3>
+              <span id="formUnitCodeBadge" class="px-2 py-0.5 rounded text-[11px] font-mono-num font-medium bg-slate-800 text-slate-300">GL</span>
+            </div>
+            <form id="txForm" onsubmit="handleTxSubmit(event)" class="space-y-3 text-xs">
+              <input type="hidden" id="editTxId" />
+              <input type="hidden" id="txUnit" />
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-type="income" onclick="selectTxType('income')" class="tx-type-btn py-2 rounded-lg font-medium border cursor-pointer">+ Income</button>
+                <button type="button" data-type="expense" onclick="selectTxType('expense')" class="tx-type-btn py-2 rounded-lg font-medium border cursor-pointer">- Expense</button>
+                <button type="button" data-type="deposit" onclick="selectTxType('deposit')" class="tx-type-btn py-2 rounded-lg font-medium border cursor-pointer">Cargo Deposit</button>
+                <button type="button" data-type="holding" onclick="selectTxType('holding')" class="tx-type-btn py-2 rounded-lg font-medium border cursor-pointer">Transfer to Holding</button>
+              </div>
+              <input type="hidden" id="txType" value="income" />
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-[10px] font-medium text-slate-400 uppercase">Date</label>
+                    <div class="flex gap-1.5 text-[10px]">
+                      <button type="button" onclick="setQuickDate('txDate',0)" class="text-emerald-400 hover:underline cursor-pointer">Today</button>
+                      <button type="button" onclick="setQuickDate('txDate',-1)" class="text-slate-400 hover:underline cursor-pointer">Yesterday</button>
+                    </div>
+                  </div>
+                  <input type="date" id="txDate" required class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-medium text-slate-400 uppercase mb-1">Ref. No.</label>
+                  <input type="text" id="txRef" required class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 font-mono-num text-white" />
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[10px] font-medium text-slate-400 uppercase">Category</label>
+                  <div class="flex gap-2">
+                    <button type="button" id="deleteCustomCatBtn" onclick="deleteSelectedCustomCategory()" class="hidden text-[10px] font-medium text-rose-400 cursor-pointer">Delete</button>
+                    <button type="button" onclick="toggleCustomCategoryBox()" class="text-[10px] font-medium text-emerald-400 cursor-pointer">+ Custom Category</button>
+                  </div>
+                </div>
+                <select id="txCategory" onchange="updateCustomCategoryDeleteVisibility()" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white"></select>
+                <div id="customCategoryBox" class="hidden mt-2 flex gap-1.5">
+                  <input type="text" id="newCustomCatInput" placeholder="New category name..." class="flex-1 rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-1.5 text-white" />
+                  <button type="button" onclick="addCustomCategory()" class="px-3 rounded-lg bg-emerald-600 text-white font-medium cursor-pointer">Add</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-400 uppercase mb-1">Note (Optional)</label>
+                <input type="text" id="txNote" placeholder="Auto-numbered #1, #2 if repeated" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-400 uppercase mb-1">Amount ($ USD) — Supports 10*55</label>
+                <input type="text" id="txAmount" required placeholder="0.00 or 10*55" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 text-sm font-semibold font-mono-num text-white" />
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  <button type="button" onclick="addPresetAmount('txAmount',100)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$100</button>
+                  <button type="button" onclick="addPresetAmount('txAmount',500)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$500</button>
+                  <button type="button" onclick="addPresetAmount('txAmount',1000)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$1,000</button>
+                  <button type="button" onclick="addPresetAmount('txAmount',5000)" class="px-2 py-0.5 rounded border border-slate-800 bg-slate-900 text-[10px] font-medium text-slate-300 cursor-pointer">+$5,000</button>
+                </div>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="submit" id="submitTxBtn" class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition cursor-pointer">Save Transaction</button>
+                <button type="button" id="cancelEditBtn" onclick="resetForm()" class="hidden px-3 py-2.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 font-medium cursor-pointer">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="xl:col-span-7 surface-card bg-[#0f131a] rounded-lg border border-slate-800 p-5 flex flex-col">
+            <h3 class="text-sm font-semibold text-white mb-0.5">Daily Cashflow Chart</h3>
+            <p class="text-[11px] text-slate-400 mb-3">Comparison of Income vs. Expenses</p>
+            <div id="dailySvgChartContainer" class="flex-1 surface-sub bg-[#0a0c10] rounded-lg border border-slate-800 p-4 flex items-center justify-center min-h-[220px]"></div>
+          </div>
+        </section>
+
+        <!-- Tabel Buku Besar Unit -->
+        <section class="surface-card bg-[#0f131a] rounded-lg border border-slate-800 overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <h3 id="unitLedgerTitle" class="text-sm font-semibold text-white">Unit Ledger</h3>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <select id="unitFilterType" onchange="renderAll()" class="rounded-md bg-[#0a0c10] border border-slate-800 px-2 py-1 text-white">
+                <option value="ALL">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+                <option value="deposit">Cargo Deposit</option>
+                <option value="holding">Transfer to Holding</option>
+              </select>
+              <select id="unitFilterCategory" onchange="renderAll()" class="rounded-md bg-[#0a0c10] border border-slate-800 px-2 py-1 text-white">
+                <option value="ALL">All Categories</option>
+              </select>
+              <input type="text" id="unitSearchInput" oninput="renderAll()" placeholder="Search ref / note..." class="rounded-md bg-[#0a0c10] border border-slate-800 px-2.5 py-1 text-white w-36 sm:w-44" />
+              <button type="button" onclick="resetUnitFilters()" class="px-2.5 py-1 rounded-md border border-slate-800 bg-slate-900 text-slate-300 font-medium cursor-pointer">Reset</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="surface-sub bg-[#0a0c10] border-b border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+                  <th class="py-2.5 px-3 font-medium">Date</th>
+                  <th class="py-2.5 px-3 font-medium">Ref</th>
+                  <th class="py-2.5 px-3 font-medium">Category &amp; Description</th>
+                  <th class="py-2.5 px-3 font-medium text-right">In</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Out</th>
+                  <th class="py-2.5 px-3 font-medium text-right">Balance</th>
+                  <th class="py-2.5 px-3 font-medium text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="unitTableBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL INVOICE SALARY (.PNG) + ANTREAN BATCH -->
+  <div id="salaryInvoiceModal" onclick="if(event.target===this)closeSalaryInvoiceModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-[#0f131a] rounded-xl border border-slate-700 max-w-5xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Salary Invoice Generator (.PNG) &amp; Batch Queue</h3>
+          <p class="text-[11px] text-slate-400">Save multiple invoices to the queue, then download &amp; send to Discord in one batch</p>
+        </div>
+        <button type="button" onclick="closeSalaryInvoiceModal()" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer" title="Close (Esc)">×</button>
+      </div>
+      <div class="p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">Business Unit / Holding</label>
+              <select id="invUnitSelect" onchange="handleSalaryInvoiceUnitChange()" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white"></select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">Invoice No.</label>
+              <input type="text" id="invNumberInput" oninput="renderSalaryInvoiceCanvas()" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 font-mono-num text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block font-medium text-slate-300">Recipient Name</label>
+                <button type="button" onclick="document.getElementById('invUnitSelect').value===HOLDING_EMP_ID?openGroupEmployeeModal():openEmployeeModal(document.getElementById('invUnitSelect').value)" class="text-[10px] font-medium text-emerald-400 hover:underline cursor-pointer">Manage</button>
+              </div>
+              <select id="invEmployeeInput" onchange="handleInvoiceEmployeeSelect()" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white"></select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">Position</label>
+              <input type="text" id="invRoleInput" oninput="renderSalaryInvoiceCanvas()" placeholder="Auto-filled..." class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block font-medium text-slate-300 mb-1">Period</label><input type="text" id="invPeriodInput" oninput="renderSalaryInvoiceCanvas()" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 text-white" /></div>
+            <div><label class="block font-medium text-slate-300 mb-1">Base Salary ($)</label><input type="text" id="invBaseSalaryInput" oninput="renderSalaryInvoiceCanvas()" placeholder="0.00" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-2.5 py-2 font-mono-num text-white" /></div>
+          </div>
+          <div class="surface-sub bg-[#0a0c10] rounded-lg border border-slate-800 p-3 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-slate-300">Custom Items</span>
+              <button type="button" onclick="addCustomSalaryItemRow()" class="text-[11px] font-medium text-emerald-400 cursor-pointer">+ Add Item</button>
+            </div>
+            <div id="invInfoItemBox" class="hidden flex items-center gap-2 bg-slate-900/80 border border-slate-700 rounded-md px-2.5 py-1.5">
+              <span id="invInfoItemLabel" class="text-[11px] font-medium text-slate-300 shrink-0">Unit Info:</span>
+              <input type="text" id="invInfoItemValue" oninput="renderSalaryInvoiceCanvas()" placeholder="Enter info value..." class="flex-1 bg-transparent border-0 px-1 py-0.5 text-xs text-white focus:outline-none" />
+            </div>
+            <div id="invCustomItemsContainer" class="space-y-2"></div>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="invRecordExpenseCheck" class="accent-[#2D6A4F]" />
+            <span class="text-[11px] text-slate-300">Also record as cash expense (Unit / Holding) on download / send</span>
+          </label>
+          <button type="button" onclick="queueCurrentInvoice()" class="w-full py-2 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer">
+            + Save to Queue &amp; Create Another
+          </button>
+          <div class="surface-sub bg-[#0a0c10] rounded-lg border border-slate-800 p-3 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-white">Invoice Queue (<span id="invQueueCount">0</span>)</span>
+              <button type="button" onclick="clearInvoiceQueue()" class="text-[10px] text-rose-400 cursor-pointer">Clear</button>
+            </div>
+            <div id="invQueueList" class="max-h-28 overflow-y-auto space-y-1 text-[11px] text-slate-400">No invoices in queue.</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col justify-between gap-3">
+          <div class="rounded-lg overflow-hidden border border-slate-700 bg-white">
+            <canvas id="salaryInvoiceCanvas" width="760" height="480" class="w-full h-auto block"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button type="button" onclick="closeSalaryInvoiceModal()" class="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 font-medium cursor-pointer">Close</button>
+            <button type="button" onclick="downloadAllQueuedInvoices()" class="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer">Download All (.PNG)</button>
+            <button type="button" onclick="sendAllQueuedInvoicesToDiscord()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Send to Discord</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SETUP DISCORD WEBHOOK -->
+  <div id="webhookModal" onclick="if(event.target===this)closeWebhookModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-[#0f131a] rounded-xl border border-slate-700 max-w-xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Discord Webhook Setup</h3>
+        <button type="button" onclick="closeWebhookModal()" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer">×</button>
+      </div>
+      <form onsubmit="saveWebhookSettings(event)" class="p-5 space-y-4 overflow-y-auto text-xs">
+        <div class="surface-sub bg-[#0a0c10] border border-slate-800 rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block font-medium text-white">Main Company Cashflow Webhook (Brothers Ltd.)</label>
+            <button type="button" onclick="testWebhookUrl(document.getElementById('whGlobalUrlInput').value, 'Brothers Ltd. Cashflow')" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-800 hover:bg-slate-700 text-[10px] font-medium text-emerald-400 cursor-pointer">Test</button>
+          </div>
+          <input type="url" id="whGlobalUrlInput" placeholder="https://discord.com/api/webhooks/... (Dedicated for Brothers Ltd. cashflow)" class="w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 font-mono text-white" />
+          <input type="url" id="whGlobalInvoiceUrlInput" placeholder="Holding Salary Invoice Webhook (.PNG) — optional..." class="w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 font-mono text-white" />
+          <p class="text-[10px] text-slate-400">Separate from business unit webhooks. Units will not send cashflow alerts here.</p>
+        </div>
+        <div id="unitWebhookInputsContainer" class="space-y-2.5"></div>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="whAutoSendTx" class="accent-[#2D6A4F]" />
+          <span class="text-slate-300 font-medium">Automatically send on every new transaction</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" onclick="closeWebhookModal()" class="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Webhooks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CLOSE WEEK -->
+  <div id="closeWeekModal" onclick="if(event.target===this)closeCloseWeekModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-[#0f131a] rounded-xl border border-slate-700 max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex justify-between items-center">
+        <h3 id="cwModalTitle" class="text-sm font-semibold text-white">Close Week</h3>
+        <button type="button" onclick="closeCloseWeekModal()" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer">×</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div id="cwSummaryList" class="space-y-1.5"></div>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="cwAutoExportExcel" checked class="accent-[#2D6A4F]" /><span>Auto-download Excel (.xls)</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="cwAutoDiscordReport" checked class="accent-[#2D6A4F]" /><span>Send Close Week report to Discord Webhook</span></label>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" onclick="closeCloseWeekModal()" class="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 cursor-pointer">Cancel</button>
+          <button type="button" onclick="executeCloseWeekAndOpenNew()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Confirm Close Week</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SALDO AWAL -->
+  <div id="openingModal" onclick="if(event.target===this)closeOpeningModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-[#0f131a] rounded-xl border border-slate-700 max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex justify-between items-center">
+        <h3 class="text-sm font-semibold text-white">Set Unit Opening Balances</h3>
+        <button type="button" onclick="closeOpeningModal()" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer">×</button>
+      </div>
+      <form onsubmit="saveOpeningBalances(event)" class="p-5 space-y-3 text-xs">
+        <div id="openingInputsContainer" class="space-y-2.5"></div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" onclick="closeOpeningModal()" class="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DAFTAR PEGAWAI GRUP -->
+  <div id="groupEmployeeModal" onclick="if(event.target===this)closeGroupEmployeeModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-[#0f131a] rounded-xl border border-slate-700 max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Group Staff Directory — Brothers Ltd.</h3>
+          <p class="text-[11px] text-slate-400">Includes Holding Company &amp; all business unit staff</p>
+        </div>
+        <button type="button" onclick="closeGroupEmployeeModal()" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer">×</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto text-xs">
+        <form onsubmit="addGroupEmployee(event)" class="surface-sub bg-[#0a0c10] border border-slate-800 rounded-lg p-3.5 space-y-2.5">
+          <div class="font-semibold text-slate-200">Add Employee (Holding / Business Unit)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="groupEmpUnitSelect" required class="w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-white"></select>
+            <input type="text" id="newGroupEmpName" required placeholder="Employee name..." class="w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-white" />
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <select id="newGroupEmpRoleSelect" class="flex-1 rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-white"></select>
+            <button type="button" onclick="deleteSelectedRole('group')" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-800 hover:text-rose-400 text-slate-300 font-medium cursor-pointer shrink-0">Delete Role</button>
+            <button type="button" onclick="toggleGroupRoleBox()" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-800 hover:text-emerald-400 text-slate-300 font-medium cursor-pointer shrink-0">+ Role</button>
+          </div>
+          <div id="groupCustomRoleBox" class="hidden space-y-2 pt-1">
+            <div class="flex flex-wrap sm:flex-nowrap gap-2">
+              <input type="text" id="newGroupRoleInput" placeholder="New role name..." class="flex-1 rounded-lg bg-slate-900 border border-slate-800 px-3 py-1.5 text-white" />
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] text-slate-400">Rank:</span>
+                <input type="number" id="newGroupRoleRankInput" min="1" step="1" value="1" class="w-16 rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5 font-mono-num text-white" />
+              </div>
+              <button type="button" onclick="addRoleOption(document.getElementById('newGroupRoleInput').value, document.getElementById('newGroupRoleRankInput').value, 'group')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-medium cursor-pointer">Save</button>
+            </div>
+            <div class="text-[10px] text-slate-500">1 = lowest rank; higher numbers represent higher positions.</div>
+          </div>
+          <button type="submit" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Employee</button>
+        </form>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-medium text-slate-400">Filter Unit:</span>
+          <select id="groupEmpFilterUnit" onchange="renderGroupEmployeeList()" class="rounded-md bg-[#0a0c10] border border-slate-800 px-2.5 py-1 text-white"></select>
+        </div>
+        <div id="groupEmployeeListContainer" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DAFTAR PEGAWAI PER UNIT -->
+  <div id="employeeModal" onclick="if(event.target===this)closeEmployeeModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-[#0f131a] rounded-xl border border-slate-700 max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="empModalTitle" class="text-sm font-semibold text-white">Staff List</h3>
+          <p class="text-[11px] text-slate-400">Automatically linked with this unit's Salary Invoices</p>
+        </div>
+        <button type="button" onclick="closeEmployeeModal()" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer">×</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto text-xs">
+        <input type="hidden" id="empModalUnitId" />
+        <form onsubmit="addUnitEmployee(event)" class="surface-sub bg-[#0a0c10] border border-slate-800 rounded-lg p-3.5 space-y-2.5">
+          <div class="font-semibold text-slate-200">Add New Employee</div>
+          <input type="text" id="newUnitEmpName" required placeholder="Employee name..." class="w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-white" />
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <select id="newUnitEmpRoleSelect" class="flex-1 rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-white"></select>
+            <button type="button" onclick="deleteSelectedRole('unit')" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-800 hover:text-rose-400 text-slate-300 font-medium cursor-pointer shrink-0">Delete Role</button>
+            <button type="button" onclick="toggleUnitRoleBox()" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-800 hover:text-emerald-400 text-slate-300 font-medium cursor-pointer shrink-0">+ Role</button>
+          </div>
+          <div id="unitCustomRoleBox" class="hidden space-y-2 pt-1">
+            <div class="flex flex-wrap sm:flex-nowrap gap-2">
+              <input type="text" id="newUnitRoleInput" placeholder="New role name..." class="flex-1 rounded-lg bg-slate-900 border border-slate-800 px-3 py-1.5 text-white" />
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[11px] text-slate-400">Rank:</span>
+                <input type="number" id="newUnitRoleRankInput" min="1" step="1" value="1" class="w-16 rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5 font-mono-num text-white" />
+              </div>
+              <button type="button" onclick="addRoleOption(document.getElementById('newUnitRoleInput').value, document.getElementById('newUnitRoleRankInput').value, 'unit')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-medium cursor-pointer">Save</button>
+            </div>
+            <div class="text-[10px] text-slate-500">1 = lowest rank; higher numbers represent higher positions.</div>
+          </div>
+          <button type="submit" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Employee</button>
+        </form>
+        <div id="unitEmployeeListContainer" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT UNIT USAHA -->
+  <div id="unitModal" onclick="if(event.target===this)closeUnitModal()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-[#0f131a] rounded-xl border border-slate-700 max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex justify-between items-center">
+        <h3 class="text-sm font-semibold text-white">Manage Business Unit</h3>
+        <button type="button" onclick="closeUnitModal()" class="p-1.5 rounded-md hover:bg-slate-800 text-slate-400 cursor-pointer">×</button>
+      </div>
+      <form onsubmit="saveUnitForm(event)" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="editUnitId" />
+        <div>
+          <label class="block font-medium text-slate-300 mb-1">Business Unit Name</label>
+          <input type="text" id="unitNameInput" required placeholder="e.g., AutoJuice" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-medium text-slate-300 mb-1">Unit Code</label>
+            <input type="text" id="unitCodeInput" required maxlength="6" placeholder="AJ" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 font-mono-num uppercase text-white" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-300 mb-1">Cargo Deposit Target ($)</label>
+            <input type="number" step="0.01" id="unitCapInput" value="5000" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 font-mono-num text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-300 mb-1">Non-Monetary Invoice Item Label (Optional)</label>
+          <input type="text" id="unitInfoItemNameInput" placeholder="e.g., Orders Completed / Shifts / Points" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 text-white" />
+          <p class="text-[10px] text-slate-500 mt-1">Automatically appears as an Info item on this unit's Salary Invoice.</p>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <button type="button" id="deleteUnitBtn" onclick="deleteCurrentUnit()" class="hidden px-3 py-2 rounded-lg border border-rose-500/40 text-rose-400 hover:bg-rose-950/40 font-medium cursor-pointer">Delete Unit</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeUnitModal()" class="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Unit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // Kunci penyimpanan dipertahankan agar data LocalStorage lama tetap terbaca utuh
+    const STORAGE_KEY = 'pembukuan_mingguan_v13_std_chart';
+    const HOLDING_EMP_ID = 'holding-parent';
+    let activeWindowId = 'consolidation';
+    let viewingArchiveWeekNumber = null;
+    let invoiceQueue = [];
+
+    function toISODate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function addDaysISO(iso, days) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + days);
+      return toISODate(dt);
+    }
+    function getWeekBounds() {
+      const now = new Date();
+      const day = now.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      const mon = new Date(now);
+      mon.setDate(now.getDate() + diff);
+      const sun = new Date(mon);
+      sun.setDate(mon.getDate() + 6);
+      return { start: toISODate(mon), end: toISODate(sun) };
+    }
+    function formatDateID(iso) {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return `${d} ${months[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+    function formatUSD(v) {
+      const n = Number(v) || 0;
+      return (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function evalAmount(raw) {
+      const s = String(raw ?? '').replace(/[^0-9+\-*/.()]/g, '');
+      if (!s) return 0;
+      try {
+        const res = Function('"use strict";return (' + s + ')')();
+        return Number.isFinite(res) ? res : 0;
+      } catch {
+        const p = parseFloat(s);
+        return Number.isFinite(p) ? p : 0;
+      }
+    }
+    function createDefaultState() {
+      const b = getWeekBounds();
+      return {
+        themeMode: 'dark',
+        openingMode: 'carryover',
+        manualPeriodOpenings: {},
+        customCategories: {},
+        customSalaryItems: [],
+        salaryEmployeePresets: {},
+        savedEmpNames: [],
+        roleLevels: {},
+        unitEmployees: {},
+        unitInfoLabels: {},
+        employeePerformanceLogs: [],
+        companyLogoDataUrl: '',
+        companyLogoScale: 100,
+        companyLogoRatio: 1,
+        holdingOpeningBalance: 0,
+        holdingTransactions: [],
+        activeWeekNumber: 1,
+        activeWeekStart: b.start,
+        activeWeekEnd: b.end,
+        closedWeeks: [],
+        webhookConfig: { globalUrl: '', autoSendOnCreate: true, unitUrls: {}, unitInvoiceUrls: {} },
+        units: [
+          { id: 'unit-gl', name: 'GreenLaunders', code: 'GL', openingBalance: 0, depositBaseline: 0, depositCap: 10000, infoItemName: '' },
+          { id: 'unit-aj', name: 'AutoJuice', code: 'AJ', openingBalance: 0, depositBaseline: 0, depositCap: 8000, infoItemName: '' }
+        ],
+        transactions: []
+      };
+    }
+    let appState = (() => {
+      try {
+        const r = localStorage.getItem(STORAGE_KEY);
+        if (r) return { ...createDefaultState(), ...JSON.parse(r) };
+      } catch {}
+      return createDefaultState();
+    })();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+    }
+
+    function applyThemeMode(mode) {
+      document.documentElement.classList.toggle('dark', mode !== 'light');
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = mode === 'light' ? 'Dark Mode' : 'Light Mode';
+    }
+    let cachedLogoImg = null;
+    function getUiScaleFactor() {
+      const w = window.innerWidth || 1280;
+      const dpr = Math.min(1.25, Math.max(0.9, window.devicePixelRatio || 1));
+      const viewportFactor = w < 640 ? 0.9 : w > 1600 ? 1.08 : 1;
+      return viewportFactor * (dpr > 1.1 ? 0.96 : 1);
+    }
+    function applyLogoSize() {
+      const scalePct = Math.max(70, Math.min(150, Number(appState.companyLogoScale) || 100));
+      const ratio = Math.max(0.55, Math.min(2.6, Number(appState.companyLogoRatio) || 1));
+      const uiFactor = getUiScaleFactor();
+      const baseHeight = 36 * (scalePct / 100) * uiFactor;
+      const heightPx = Math.max(26, Math.min(56, Math.round(baseHeight)));
+      const widthPx = Math.max(heightPx, Math.min(160, Math.round(heightPx * ratio)));
+
+      const frame = document.getElementById('sidebarLogoFrame');
+      const imgEl = document.getElementById('sidebarLogoImg');
+      const range = document.getElementById('logoSizeRange');
+      const label = document.getElementById('logoSizeLabel');
+      if (frame) {
+        frame.style.height = `${heightPx}px`;
+        frame.style.width = appState.companyLogoDataUrl ? `${widthPx}px` : `${heightPx}px`;
+      }
+      if (imgEl && appState.companyLogoDataUrl) {
+        imgEl.style.height = '100%';
+        imgEl.style.width = '100%';
+      }
+      if (range) range.value = String(scalePct);
+      if (label) label.textContent = `${scalePct}%`;
+    }
+    function handleLogoSizeChange(val) {
+      appState.companyLogoScale = Math.max(70, Math.min(150, Number(val) || 100));
+      saveState();
+      applyLogoSize();
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) renderSalaryInvoiceCanvas();
+    }
+    function applyCustomLogo() {
+      const dataUrl = appState.companyLogoDataUrl || '';
+      const imgEl = document.getElementById('sidebarLogoImg');
+      const fbEl = document.getElementById('sidebarLogoFallback');
+      const rmBtn = document.getElementById('removeLogoBtn');
+      if (dataUrl) {
+        if (imgEl) { imgEl.src = dataUrl; imgEl.classList.remove('hidden'); }
+        if (fbEl) fbEl.classList.add('hidden');
+        if (rmBtn) rmBtn.classList.remove('hidden');
+        const im = new Image();
+        im.onload = () => {
+          cachedLogoImg = im;
+          if (im.naturalWidth && im.naturalHeight) {
+            appState.companyLogoRatio = im.naturalWidth / im.naturalHeight;
+            saveState();
+          }
+          applyLogoSize();
+          if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) renderSalaryInvoiceCanvas();
+        };
+        im.src = dataUrl;
+      } else {
+        cachedLogoImg = null;
+        appState.companyLogoRatio = 1;
+        if (imgEl) { imgEl.src = ''; imgEl.classList.add('hidden'); }
+        if (fbEl) fbEl.classList.remove('hidden');
+        if (rmBtn) rmBtn.classList.add('hidden');
+      }
+      applyLogoSize();
+    }
+    function handleLogoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        appState.companyLogoDataUrl = ev.target.result;
+        saveState();
+        applyCustomLogo();
+        showToast('Logo updated.');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+    function removeCustomLogo() {
+      appState.companyLogoDataUrl = '';
+      saveState();
+      applyCustomLogo();
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) renderSalaryInvoiceCanvas();
+      showToast('Logo removed.');
+    }
+    function toggleThemeMode() {
+      appState.themeMode = appState.themeMode === 'light' ? 'dark' : 'light';
+      saveState();
+      applyThemeMode(appState.themeMode);
+      renderAll();
+    }
+    function toggleSidebar() {
+      const sb = document.getElementById('appSidebar');
+      sb.classList.toggle('-translate-x-full');
+      sb.classList.toggle('lg:hidden');
+    }
+    function scrollToEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function setQuickDate(elId, offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      document.getElementById(elId).value = toISODate(d);
+    }
+    function addPresetAmount(elId, addVal) {
+      const el = document.getElementById(elId);
+      const cur = evalAmount(el.value);
+      el.value = (cur + addVal).toFixed(2);
+    }
+    function getCycleMeta() {
+      if (viewingArchiveWeekNumber !== null) {
+        const arch = appState.closedWeeks.find(w => w.weekNumber === viewingArchiveWeekNumber);
+        if (arch) return { isArchived: true, weekNumber: arch.weekNumber, start: arch.start, end: arch.end };
+      }
+      return { isArchived: false, weekNumber: appState.activeWeekNumber, start: appState.activeWeekStart, end: appState.activeWeekEnd };
+    }
+    function getUnitOpeningBalance(unitId, weekNumber) {
+      const u = appState.units.find(x => x.id === unitId);
+      if (!u) return 0;
+      if (appState.openingMode === 'manual') {
+        const k = `${weekNumber}:${unitId}`;
+        if (typeof appState.manualPeriodOpenings[k] === 'number') return appState.manualPeriodOpenings[k];
+      }
+      if (weekNumber !== appState.activeWeekNumber) {
+        const arch = appState.closedWeeks.find(w => w.weekNumber === weekNumber);
+        if (arch && arch.unitSnapshots && arch.unitSnapshots[unitId]) return Number(arch.unitSnapshots[unitId].openingBalance) || 0;
+      }
+      return Number(u.openingBalance) || 0;
+    }
+    function computeUnitMetrics(unitId, weekNumber = null) {
+      const wk = weekNumber !== null ? weekNumber : getCycleMeta().weekNumber;
+      const opening = getUnitOpeningBalance(unitId, wk);
+      const s = document.getElementById('filterStartDate')?.value || '';
+      const e = document.getElementById('filterEndDate')?.value || '';
+      const txs = appState.transactions.filter(t => {
+        if ((t.weekNumber || appState.activeWeekNumber) !== wk || t.unitId !== unitId) return false;
+        if (weekNumber === null && s && t.date < s) return false;
+        if (weekNumber === null && e && t.date > e) return false;
+        return true;
+      });
+      let income = 0, expense = 0, deposit = 0, holding = 0;
+      txs.forEach(t => {
+        const a = Number(t.amount) || 0;
+        if (t.type === 'income') income += a;
+        else if (t.type === 'expense') expense += a;
+        else if (t.type === 'deposit') deposit += a;
+        else if (t.type === 'holding') holding += a;
+      });
+      const totalOut = expense + deposit + holding;
+      const netCashflow = income - totalOut;
+      const opProfit = income - expense;
+      return { opening, income, expense, deposit, holding, totalOut, netCashflow, opProfit, closing: opening + netCashflow, txs };
+    }
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const cls = type === 'error'
+        ? 'bg-[#171A18] border-rose-500/50 text-rose-300'
+        : 'bg-[#171A18] border-[#2D6A4F] text-emerald-300';
+      el.className = `pointer-events-auto px-3.5 py-2 rounded-lg border text-xs font-medium ${cls}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function switchWindow(winId) {
+      activeWindowId = (winId !== 'consolidation' && !appState.units.some(u => u.id === winId)) ? 'consolidation' : winId;
+      resetForm();
+      renderAll();
+    }
+    function popOutCurrentWindow() {
+      const w = window.open('', `win_${activeWindowId}`, 'width=1280,height=840,resizable=yes,scrollbars=yes');
+      if (!w) { showToast('Pop-up blocked by browser.', 'error'); return; }
+      saveState();
+      w.document.open();
+      w.document.write('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      w.document.close();
+    }
+    function showAllDates() {
+      document.getElementById('filterStartDate').value = '';
+      document.getElementById('filterEndDate').value = '';
+      renderAll();
+    }
+    function resetCurrentWeekRange() {
+      const m = getCycleMeta();
+      document.getElementById('filterStartDate').value = m.start;
+      document.getElementById('filterEndDate').value = m.end;
+      renderAll();
+    }
+    function setOpeningMode(mode) {
+      appState.openingMode = mode;
+      saveState();
+      renderAll();
+    }
+    function handleCycleSelectChange() {
+      const v = document.getElementById('weekCycleSelector').value;
+      viewingArchiveWeekNumber = v === 'active' ? null : parseInt(v, 10);
+      resetCurrentWeekRange();
+    }
+    function switchToActiveWeek() {
+      viewingArchiveWeekNumber = null;
+      resetCurrentWeekRange();
+    }
+    function resetUnitFilters() {
+      document.getElementById('unitFilterType').value = 'ALL';
+      document.getElementById('unitFilterCategory').value = 'ALL';
+      document.getElementById('unitSearchInput').value = '';
+      renderAll();
+    }
+
+    function renderAll() {
+      const meta = getCycleMeta();
+      document.getElementById('sidebarCycleText').textContent = meta.isArchived ? `Archive Week #${meta.weekNumber}` : `Week #${meta.weekNumber} · Active`;
+      document.getElementById('sidebarArchiveCount').textContent = `${appState.closedWeeks.length} archived`;
+
+      const nav = document.getElementById('sidebarWindowNav');
+      const items = [
+        { id: 'consolidation', label: 'Brothers Ltd.', sub: 'Group Consolidation', code: 'HQ' },
+        ...appState.units.map(u => {
+          const m = computeUnitMetrics(u.id);
+          return { id: u.id, label: u.name, sub: `${formatUSD(m.closing)} · ${m.txs.length} tx`, code: u.code };
+        })
+      ];
+      nav.innerHTML = items.map(it => {
+        const act = activeWindowId === it.id;
+        return `<button type="button" onclick="switchWindow('${it.id}')" class="w-full px-2.5 py-2 rounded-lg border text-left flex items-center justify-between gap-2 transition cursor-pointer ${act ? 'active-unit-pill border-emerald-500/40 font-semibold' : 'bg-transparent border-transparent text-slate-300 hover:bg-slate-800/60'}">
+          <div class="min-w-0">
+            <div class="text-xs truncate">${it.label}</div>
+            <div class="text-[10px] text-slate-500 font-mono-num truncate">${it.sub}</div>
+          </div>
+          <span class="px-1.5 py-0.5 rounded bg-slate-800/80 text-[10px] font-mono-num text-slate-400">${it.code}</span>
+        </button>`;
+      }).join('');
+
+      const sel = document.getElementById('weekCycleSelector');
+      sel.innerHTML = [`<option value="active">Week #${appState.activeWeekNumber} (Active)</option>`, ...[...appState.closedWeeks].reverse().map(w => `<option value="${w.weekNumber}">Archive Week #${w.weekNumber}</option>`)].join('');
+      sel.value = viewingArchiveWeekNumber !== null ? String(viewingArchiveWeekNumber) : 'active';
+      document.getElementById('archivedWeekBanner').classList.toggle('hidden', !meta.isArchived);
+      document.getElementById('modeCarryBtn').className = appState.openingMode === 'carryover'
+        ? 'px-2.5 py-1 rounded-md font-medium bg-[#2D6A4F]/20 text-emerald-400 cursor-pointer'
+        : 'px-2.5 py-1 rounded-md font-medium text-slate-500 hover:text-slate-300 cursor-pointer';
+      document.getElementById('modeManualBtn').className = appState.openingMode === 'manual'
+        ? 'px-2.5 py-1 rounded-md font-medium bg-[#2D6A4F]/20 text-emerald-400 cursor-pointer'
+        : 'px-2.5 py-1 rounded-md font-medium text-slate-500 hover:text-slate-300 cursor-pointer';
+
+      if (activeWindowId === 'consolidation') {
+        document.getElementById('mainHeaderTitle').textContent = 'Brothers Ltd. — Consolidation';
+        document.getElementById('mainHeaderSub').textContent = `Week #${meta.weekNumber} · ${formatDateID(meta.start)} to ${formatDateID(meta.end)}`;
+        document.getElementById('consolidationView').classList.remove('hidden');
+        document.getElementById('unitCashflowView').classList.add('hidden');
+        renderConsolidationView();
+      } else {
+        const u = appState.units.find(x => x.id === activeWindowId) || appState.units[0];
+        document.getElementById('mainHeaderTitle').textContent = u.name;
+        document.getElementById('mainHeaderSub').textContent = `Business Unit (${u.code}) · Week #${meta.weekNumber}`;
+        document.getElementById('consolidationView').classList.add('hidden');
+        document.getElementById('unitCashflowView').classList.remove('hidden');
+        renderUnitView(u);
+      }
+    }
+
+    function renderConsolidationView() {
+      let gOpen = 0, gIn = 0, gOut = 0, gHold = 0, gClose = 0;
+      appState.units.forEach(u => {
+        const m = computeUnitMetrics(u.id);
+        gOpen += m.opening;
+        gIn += m.income;
+        gOut += m.totalOut;
+        gHold += m.holding;
+        gClose += m.closing;
+      });
+      document.getElementById('grpOpeningBalance').textContent = formatUSD(gOpen);
+      document.getElementById('grpIncome').textContent = formatUSD(gIn);
+      document.getElementById('grpExpense').textContent = formatUSD(gOut);
+      document.getElementById('grpHoldingProfit').textContent = formatUSD(gHold);
+      document.getElementById('grpClosingCash').textContent = formatUSD(gClose);
+      renderWeeklyTrendChart();
+      renderEmployeeStatsTable('ALL', 'groupEmpStatsBody');
+      renderHoldingSection();
+    }
+
+    // STATISTIK PEGAWAI — GRAFIK GARIS STANDAR PER MINGGU
+    function parseNumericPerformance(raw) {
+      const cleaned = String(raw ?? '').replace(/[^0-9.\-]/g, '');
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+    function aggregatePerformanceByWeek(logs) {
+      const byWeek = {};
+      (logs || []).forEach(l => {
+        const wk = Number(l.weekNumber) || 1;
+        const hasNum = /[0-9]/.test(String(l.rawValue || ''));
+        const val = hasNum ? Math.max(0, parseNumericPerformance(l.rawValue)) : (l.rawValue && l.rawValue !== '-' ? 1 : 0);
+        if (!byWeek[wk]) byWeek[wk] = { weekNumber: wk, total: 0, count: 0 };
+        byWeek[wk].total += val;
+        byWeek[wk].count += 1;
+      });
+      return Object.values(byWeek).sort((a, b) => a.weekNumber - b.weekNumber);
+    }
+    function buildStandardLineChartSvg(logs, empName) {
+      const isLight = !document.documentElement.classList.contains('dark');
+      const strokeColor = isLight ? '#2D6A4F' : '#8FD6B3';
+      const fillColor = isLight ? 'rgba(45, 106, 79, 0.12)' : 'rgba(143, 214, 179, 0.14)';
+      const axisColor = isLight ? '#E3E6E2' : '#262B28';
+      const labelColor = isLight ? '#4A544D' : '#B4BFB7';
+
+      const weekly = aggregatePerformanceByWeek(logs);
+      const series = weekly.map(w => w.total);
+      const W = 160, H = 40, padL = 8, padR = 8, padT = 6, padB = 14;
+      const cW = W - padL - padR, cH = H - padT - padB, baseY = padT + cH;
+
+      if (!series.length) {
+        return `<div class="inline-flex items-center gap-2 text-[10px] text-slate-500 font-mono-num" title="${empName} — No weekly performance data yet">
+          <svg viewBox="0 0 ${W} ${H}" class="w-36 h-9">
+            <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="${axisColor}" stroke-width="1" />
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${baseY}" stroke="${axisColor}" stroke-width="1" />
+            <text x="${W / 2}" y="${padT + cH / 2 + 3}" text-anchor="middle" fill="${labelColor}" font-size="9">No data</text>
+          </svg>
+        </div>`;
+      }
+
+      const maxV = Math.max(1, ...series);
+      const pts = weekly.map((w, i) => {
+        const x = weekly.length === 1 ? padL + cW / 2 : padL + (i / (weekly.length - 1)) * cW;
+        const y = baseY - (w.total / maxV) * cH;
+        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), v: w.total, label: `W${w.weekNumber}` };
+      });
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      const areaPath = pts.length > 1 ? `${linePath} L ${pts[pts.length - 1].x} ${baseY} L ${pts[0].x} ${baseY} Z` : '';
+      const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="2.2" fill="${strokeColor}" />`).join('');
+      const xLabels = pts.map(p => `<text x="${p.x}" y="${H - 2}" text-anchor="middle" fill="${labelColor}" font-size="7.5">${p.label}</text>`).join('');
+      const lastVal = pts[pts.length - 1].v;
+      const summary = weekly.map(w => `W${w.weekNumber}: ${w.total}`).join(' | ');
+
+      return `<div class="inline-flex items-center gap-2" title="${empName} — ${summary}">
+        <svg viewBox="0 0 ${W} ${H}" class="w-36 h-9">
+          <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="${axisColor}" stroke-width="1" />
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${baseY}" stroke="${axisColor}" stroke-width="1" />
+          ${areaPath ? `<path d="${areaPath}" fill="${fillColor}" />` : ''}
+          ${pts.length > 1 ? `<path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${dots}
+          ${xLabels}
+        </svg>
+        <span class="font-mono-num text-[11px] font-semibold text-emerald-400 w-10 text-right">${lastVal}</span>
+      </div>`;
+    }
+    function recordEmployeePerformanceFromInvoice(d) {
+      const infoItem = (d.extras || []).find(ex => ex.isUnitInfo);
+      const infoName = (infoItem?.name || getUnitInfoItemName(d.uid) || '').trim();
+      const rawVal = (infoItem?.raw || '').trim();
+      if (!infoName && !rawVal) return;
+      appState.employeePerformanceLogs = Array.isArray(appState.employeePerformanceLogs) ? appState.employeePerformanceLogs : [];
+      const key = `${appState.activeWeekNumber}|${d.uid}|${d.emp.toLowerCase()}|${d.inv || ''}`;
+      const existingIdx = appState.employeePerformanceLogs.findIndex(x => x.key === key);
+      const entry = {
+        key,
+        id: 'perf-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        weekNumber: appState.activeWeekNumber,
+        unitId: d.uid,
+        empName: d.emp,
+        role: d.role,
+        infoName: infoName || 'Item Non-Nominal',
+        rawValue: rawVal || '-',
+        numericValue: parseNumericPerformance(rawVal),
+        inv: d.inv || ''
+      };
+      if (existingIdx !== -1) appState.employeePerformanceLogs[existingIdx] = entry;
+      else appState.employeePerformanceLogs.push(entry);
+    }
+    function renderEmployeeStatsTable(targetUnitId, tbodyId) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const logs = Array.isArray(appState.employeePerformanceLogs) ? appState.employeePerformanceLogs : [];
+      const rows = [];
+      const pushUnitEmployees = (uid, unitName) => {
+        getUnitEmployees(uid).forEach(emp => {
+          const empLogs = logs.filter(l => l.unitId === uid && l.empName.toLowerCase() === emp.name.toLowerCase());
+          rows.push({ unitName, empName: emp.name, chartSvg: buildStandardLineChartSvg(empLogs, emp.name) });
+        });
+      };
+      if (targetUnitId === 'ALL') {
+        pushUnitEmployees(HOLDING_EMP_ID, 'Brothers Ltd.');
+        appState.units.forEach(u => pushUnitEmployees(u.id, u.name));
+      } else {
+        const u = appState.units.find(x => x.id === targetUnitId);
+        if (u) pushUnitEmployees(u.id, u.name);
+      }
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="2" class="py-6 text-center text-slate-500">No employees registered yet. Add staff via the Staff List menu.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-800/35">
+          <td class="py-2.5 px-4">
+            <div class="font-medium text-white">${r.empName}</div>
+            ${targetUnitId === 'ALL' ? `<div class="text-[10px] text-slate-400">${r.unitName}</div>` : ''}
+          </td>
+          <td class="py-2.5 px-4 text-right">${r.chartSvg}</td>
+        </tr>`).join('');
+    }
+
+    function renderWeeklyTrendChart() {
+      const box = document.getElementById('weeklyRevenueChartContainer');
+      const badge = document.getElementById('weeklyTrendBadge');
+      const isLight = !document.documentElement.classList.contains('dark');
+      const revColor = isLight ? '#2D6A4F' : '#8FD6B3';
+      const netColor = isLight ? '#9CA69F' : '#525C56';
+      const axisColor = isLight ? '#E3E6E2' : '#262B28';
+      const labelColor = isLight ? '#4A544D' : '#B4BFB7';
+
+      const series = appState.closedWeeks.map(w => {
+        const rev = Object.values(w.unitSnapshots || {}).reduce((s, u) => s + (Number(u.income) || 0), 0);
+        const net = Object.values(w.unitSnapshots || {}).reduce((s, u) => s + (Number(u.netProfit) || 0), 0);
+        return { label: `W${w.weekNumber}`, rev, net };
+      });
+      let curRev = 0, curNet = 0;
+      appState.units.forEach(u => {
+        const m = computeUnitMetrics(u.id, appState.activeWeekNumber);
+        curRev += m.income; curNet += m.netCashflow;
+      });
+      series.push({ label: `W${appState.activeWeekNumber}*`, rev: curRev, net: curNet });
+
+      if (series.length >= 2) {
+        const prev = series[series.length - 2].rev;
+        const curr = series[series.length - 1].rev;
+        const diffPct = prev > 0 ? (((curr - prev) / prev) * 100) : (curr > 0 ? 100 : 0);
+        badge.textContent = `${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}% vs last week`;
+        badge.className = `text-xs font-semibold font-mono-num ${diffPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      } else {
+        badge.textContent = `Active Revenue: ${formatUSD(curRev)}`;
+        badge.className = 'text-xs font-semibold font-mono-num text-emerald-400';
+      }
+
+      const maxV = Math.max(100, ...series.map(s => Math.max(s.rev, Math.abs(s.net))));
+      const W = 680, H = 190, pL = 54, pB = 30, pT = 18, cW = W - pL - 20, cH = H - pB - pT;
+      const step = cW / series.length, bw = Math.min(28, Math.max(10, step * 0.28));
+      const bars = series.map((s, i) => {
+        const cx = pL + i * step + step / 2;
+        const rh = (s.rev / maxV) * cH, nh = (Math.max(0, s.net) / maxV) * cH;
+        return `<rect x="${cx - bw - 2}" y="${pT + cH - rh}" width="${bw}" height="${rh}" rx="3" fill="${revColor}"><title>${s.label} Revenue: ${formatUSD(s.rev)}</title></rect>
+          <rect x="${cx + 2}" y="${pT + cH - nh}" width="${bw}" height="${nh}" rx="3" fill="${netColor}"><title>${s.label} Net: ${formatUSD(s.net)}</title></rect>
+          <text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${labelColor}" font-size="11">${s.label}</text>`;
+      }).join('');
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-[210px]"><line x1="${pL}" y1="${pT + cH}" x2="${W - 10}" y2="${pT + cH}" stroke="${axisColor}"/><text x="${pL - 6}" y="${pT + 10}" text-anchor="end" fill="${labelColor}" font-size="10">${formatUSD(maxV)}</text>${bars}</svg>`;
+    }
+
+    // KAS INDUK
+    function getCustomCatList(unitId, type) {
+      return (appState.customCategories[unitId] && Array.isArray(appState.customCategories[unitId][type])) ? appState.customCategories[unitId][type] : [];
+    }
+    function autoTagNote(list, category, note) {
+      const baseNote = (note || '').trim();
+      const count = list.filter(t => t.category === category).length + 1;
+      return baseNote ? `${baseNote} (#${count})` : `${category} #${count}`;
+    }
+    function selectHoldingTxType(type) {
+      document.getElementById('holdingTxType').value = type;
+      document.querySelectorAll('.holding-type-btn').forEach(b => {
+        const act = b.getAttribute('data-htype') === type;
+        b.className = `holding-type-btn py-2 rounded-lg font-medium border cursor-pointer ${act ? (type === 'income' ? 'bg-[#2D6A4F]/20 border-[#2D6A4F] text-emerald-400' : 'bg-rose-600/15 border-rose-500/60 text-rose-400') : 'bg-[#0a0c10] border-slate-800 text-slate-400'}`;
+      });
+      const list = getCustomCatList(HOLDING_EMP_ID, type);
+      const sel = document.getElementById('holdingTxCategory');
+      sel.innerHTML = list.length ? list.map(c => `<option value="${c}">${c}</option>`).join('') : `<option value="${type === 'income' ? 'Holding Income' : 'Holding Expense'}">${type === 'income' ? 'Holding Income' : 'Holding Expense'}</option>`;
+      if (!document.getElementById('editHoldingTxId').value) {
+        const cnt = appState.holdingTransactions.filter(t => t.weekNumber === appState.activeWeekNumber && t.type === type).length + 1;
+        document.getElementById('holdingTxRef').value = `HD-${type === 'income' ? 'M' : 'K'}-${String(cnt).padStart(3, '0')}`;
+      }
+    }
+    function toggleHoldingCustomCategoryBox() {
+      document.getElementById('holdingCustomCategoryBox').classList.toggle('hidden');
+    }
+    function addHoldingCustomCategory() {
+      const name = document.getElementById('newHoldingCustomCatInput').value.trim();
+      if (!name) return;
+      const t = document.getElementById('holdingTxType').value;
+      appState.customCategories[HOLDING_EMP_ID] = appState.customCategories[HOLDING_EMP_ID] || {};
+      appState.customCategories[HOLDING_EMP_ID][t] = appState.customCategories[HOLDING_EMP_ID][t] || [];
+      if (!appState.customCategories[HOLDING_EMP_ID][t].includes(name)) appState.customCategories[HOLDING_EMP_ID][t].push(name);
+      saveState();
+      document.getElementById('newHoldingCustomCatInput').value = '';
+      toggleHoldingCustomCategoryBox();
+      selectHoldingTxType(t);
+      document.getElementById('holdingTxCategory').value = name;
+    }
+    function resetHoldingForm() {
+      document.getElementById('editHoldingTxId').value = '';
+      document.getElementById('holdingTxNote').value = '';
+      document.getElementById('holdingTxAmount').value = '';
+      document.getElementById('submitHoldingTxBtn').textContent = 'Save Holding Cash';
+      document.getElementById('cancelHoldingEditBtn').classList.add('hidden');
+      if (!document.getElementById('holdingTxDate').value) setQuickDate('holdingTxDate', 0);
+      selectHoldingTxType(document.getElementById('holdingTxType').value || 'income');
+    }
+    function handleHoldingTxSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editHoldingTxId').value;
+      const type = document.getElementById('holdingTxType').value;
+      const date = document.getElementById('holdingTxDate').value;
+      const ref = document.getElementById('holdingTxRef').value.trim();
+      const category = document.getElementById('holdingTxCategory').value || 'General';
+      const rawNote = document.getElementById('holdingTxNote').value.trim();
+      const amount = evalAmount(document.getElementById('holdingTxAmount').value);
+      if (!date || !ref || amount <= 0) { showToast('Please enter a valid date, ref, and amount.', 'error'); return; }
+      const note = editId ? (rawNote || category) : autoTagNote(appState.holdingTransactions.filter(t => t.weekNumber === appState.activeWeekNumber), category, rawNote);
+      let savedTx = null;
+      if (editId) {
+        const idx = appState.holdingTransactions.findIndex(t => t.id === editId);
+        if (idx !== -1) {
+          appState.holdingTransactions[idx] = { ...appState.holdingTransactions[idx], type, date, ref, category, note, amount };
+          savedTx = appState.holdingTransactions[idx];
+        }
+      } else {
+        savedTx = { id: 'hd-' + Date.now(), weekNumber: appState.activeWeekNumber, type, date, ref, category, note, amount };
+        appState.holdingTransactions.push(savedTx);
+      }
+      saveState();
+      resetHoldingForm();
+      renderAll();
+      showToast(editId ? `Holding cash ${ref} updated.` : `Holding cash ${ref} saved.`);
+      if (!editId && savedTx && appState.webhookConfig.autoSendOnCreate) sendHoldingTransactionToDiscord(savedTx);
+    }
+    function editHoldingTransaction(id) {
+      const tx = appState.holdingTransactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('editHoldingTxId').value = tx.id;
+      document.getElementById('holdingTxDate').value = tx.date;
+      document.getElementById('holdingTxRef').value = tx.ref;
+      document.getElementById('holdingTxNote').value = tx.note;
+      document.getElementById('holdingTxAmount').value = tx.amount;
+      selectHoldingTxType(tx.type);
+      document.getElementById('submitHoldingTxBtn').textContent = 'Update Holding Cash';
+      document.getElementById('cancelHoldingEditBtn').classList.remove('hidden');
+      scrollToEl('holdingTxForm');
+    }
+    function duplicateHoldingTransaction(id) {
+      const tx = appState.holdingTransactions.find(t => t.id === id);
+      if (!tx) return;
+      const cnt = appState.holdingTransactions.filter(t => t.weekNumber === appState.activeWeekNumber && t.type === tx.type).length + 1;
+      appState.holdingTransactions.push({ ...tx, id: 'hd-' + Date.now(), ref: `HD-${tx.type === 'income' ? 'M' : 'K'}-${String(cnt).padStart(3, '0')}` });
+      saveState();
+      renderAll();
+      showToast('Holding transaction duplicated.');
+    }
+    function deleteHoldingTransaction(id) {
+      appState.holdingTransactions = appState.holdingTransactions.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+      showToast('Holding transaction deleted.');
+    }
+    function renderHoldingSection() {
+      if (!document.getElementById('holdingTxDate').value) setQuickDate('holdingTxDate', 0);
+      selectHoldingTxType(document.getElementById('holdingTxType').value || 'income');
+      const wk = getCycleMeta().weekNumber;
+      const txs = appState.holdingTransactions.filter(t => (t.weekNumber || appState.activeWeekNumber) === wk);
+      let hIn = 0, hOut = 0;
+      txs.forEach(t => { if (t.type === 'income') hIn += t.amount; else hOut += t.amount; });
+      document.getElementById('holdingNetSummary').textContent = `Net: ${formatUSD(hIn - hOut)}`;
+      const tb = document.getElementById('holdingTableBody');
+      tb.innerHTML = txs.length ? txs.map(t => `<tr class="hover:bg-slate-800/35">
+        <td class="py-2.5 px-3 font-mono-num text-slate-400">${formatDateID(t.date)}</td>
+        <td class="py-2.5 px-3 font-mono-num font-medium text-white">${t.ref}</td>
+        <td class="py-2.5 px-3"><div class="font-medium text-white">${t.category}</div><div class="text-[11px] text-slate-400">${t.note}</div></td>
+        <td class="py-2.5 px-3 text-right font-mono-num text-emerald-400">${t.type === 'income' ? formatUSD(t.amount) : '-'}</td>
+        <td class="py-2.5 px-3 text-right font-mono-num text-rose-400">${t.type !== 'income' ? formatUSD(t.amount) : '-'}</td>
+        <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
+          <button onclick="duplicateHoldingTransaction('${t.id}')" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-[10px] text-slate-400 hover:text-sky-400 cursor-pointer">Duplicate</button>
+          <button onclick="editHoldingTransaction('${t.id}')" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-[10px] text-slate-400 hover:text-white cursor-pointer">Edit</button>
+          <button onclick="deleteHoldingTransaction('${t.id}')" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-[10px] text-slate-400 hover:text-rose-400 cursor-pointer">Delete</button>
+        </td></tr>`).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-500">No holding transactions yet.</td></tr>`;
+    }
+
+    // TRANSAKSI UNIT
+    function selectTxType(type) {
+      document.getElementById('txType').value = type;
+      const uid = document.getElementById('txUnit').value || activeWindowId;
+      const isPos = type === 'income';
+      document.querySelectorAll('.tx-type-btn').forEach(b => {
+        const t = b.getAttribute('data-type');
+        const activeCls = t === 'income'
+          ? 'bg-[#2D6A4F]/20 border-[#2D6A4F] text-emerald-400'
+          : 'bg-rose-600/15 border-rose-500/60 text-rose-400';
+        b.className = `tx-type-btn py-2 rounded-lg font-medium border cursor-pointer ${t === type ? activeCls : 'bg-[#0a0c10] border-slate-800 text-slate-400'}`;
+      });
+      const list = getCustomCatList(uid, type);
+      const defLabel = { income: 'Revenue', expense: 'Operations', deposit: 'Cargo Deposit', holding: 'Transfer to Holding' }[type] || 'General';
+      document.getElementById('txCategory').innerHTML = list.length ? list.map(c => `<option value="${c}">${c}</option>`).join('') : `<option value="${defLabel}">${defLabel}</option>`;
+      updateCustomCategoryDeleteVisibility();
+      if (!document.getElementById('editTxId').value) {
+        const u = appState.units.find(x => x.id === uid);
+        const cnt = appState.transactions.filter(t => t.weekNumber === appState.activeWeekNumber && t.unitId === uid && t.type === type).length + 1;
+        document.getElementById('txRef').value = `${u ? u.code : 'UN'}-${isPos ? 'M' : 'K'}-${String(cnt).padStart(3, '0')}`;
+      }
+    }
+    function updateCustomCategoryDeleteVisibility() {
+      const uid = document.getElementById('txUnit').value || activeWindowId;
+      const t = document.getElementById('txType').value;
+      const val = document.getElementById('txCategory').value;
+      document.getElementById('deleteCustomCatBtn').classList.toggle('hidden', !getCustomCatList(uid, t).includes(val));
+    }
+    function toggleCustomCategoryBox() {
+      document.getElementById('customCategoryBox').classList.toggle('hidden');
+    }
+    function addCustomCategory() {
+      const name = document.getElementById('newCustomCatInput').value.trim();
+      if (!name) return;
+      const uid = document.getElementById('txUnit').value || activeWindowId;
+      const t = document.getElementById('txType').value;
+      appState.customCategories[uid] = appState.customCategories[uid] || {};
+      appState.customCategories[uid][t] = appState.customCategories[uid][t] || [];
+      if (!appState.customCategories[uid][t].includes(name)) appState.customCategories[uid][t].push(name);
+      saveState();
+      document.getElementById('newCustomCatInput').value = '';
+      toggleCustomCategoryBox();
+      selectTxType(t);
+      document.getElementById('txCategory').value = name;
+    }
+    function deleteSelectedCustomCategory() {
+      const uid = document.getElementById('txUnit').value || activeWindowId;
+      const t = document.getElementById('txType').value;
+      const val = document.getElementById('txCategory').value;
+      appState.customCategories[uid][t] = getCustomCatList(uid, t).filter(c => c !== val);
+      saveState();
+      selectTxType(t);
+    }
+    function resetForm() {
+      document.getElementById('editTxId').value = '';
+      document.getElementById('txNote').value = '';
+      document.getElementById('txAmount').value = '';
+      document.getElementById('submitTxBtn').textContent = 'Save Transaction';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      if (!document.getElementById('txDate').value) setQuickDate('txDate', 0);
+      if (activeWindowId !== 'consolidation') selectTxType(document.getElementById('txType').value || 'income');
+    }
+    function handleTxSubmit(e) {
+      e.preventDefault();
+      if (getCycleMeta().isArchived) { showToast('Archive is locked.', 'error'); return; }
+      const editId = document.getElementById('editTxId').value;
+      const unitId = document.getElementById('txUnit').value || activeWindowId;
+      const type = document.getElementById('txType').value;
+      const date = document.getElementById('txDate').value;
+      const ref = document.getElementById('txRef').value.trim();
+      const category = document.getElementById('txCategory').value || 'General';
+      const rawNote = document.getElementById('txNote').value.trim();
+      const amount = evalAmount(document.getElementById('txAmount').value);
+      if (!date || !ref || amount <= 0) { showToast('Please enter a valid date, ref, and amount.', 'error'); return; }
+
+      const fS = document.getElementById('filterStartDate');
+      const fE = document.getElementById('filterEndDate');
+      if (fS.value && date < fS.value) fS.value = date;
+      if (fE.value && date > fE.value) fE.value = date;
+
+      const beforeBal = computeUnitMetrics(unitId, appState.activeWeekNumber).closing;
+      const note = editId ? (rawNote || category) : autoTagNote(appState.transactions.filter(t => t.weekNumber === appState.activeWeekNumber && t.unitId === unitId), category, rawNote);
+      let savedTx = null;
+      if (editId) {
+        const idx = appState.transactions.findIndex(t => t.id === editId);
+        if (idx !== -1) {
+          appState.transactions[idx] = { ...appState.transactions[idx], unitId, type, date, ref, category, note, amount };
+          savedTx = appState.transactions[idx];
+        }
+      } else {
+        savedTx = { id: 'tx-' + Date.now(), weekNumber: appState.activeWeekNumber, unitId, date, type, ref, category, note, amount };
+        appState.transactions.push(savedTx);
+      }
+      saveState();
+      resetForm();
+      renderAll();
+      showToast(editId ? `Transaction ${ref} updated.` : `Transaction ${ref} saved.`);
+      if (!editId && savedTx && appState.webhookConfig.autoSendOnCreate) sendSingleTransactionToDiscord(savedTx, beforeBal);
+    }
+    function editTransaction(id) {
+      const tx = appState.transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('editTxId').value = tx.id;
+      document.getElementById('txUnit').value = tx.unitId;
+      document.getElementById('txDate').value = tx.date;
+      document.getElementById('txRef').value = tx.ref;
+      document.getElementById('txNote').value = tx.note;
+      document.getElementById('txAmount').value = tx.amount;
+      selectTxType(tx.type);
+      document.getElementById('submitTxBtn').textContent = 'Update Transaction';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      scrollToEl('txForm');
+    }
+    function duplicateTransaction(id) {
+      const tx = appState.transactions.find(t => t.id === id);
+      if (!tx) return;
+      const u = appState.units.find(x => x.id === tx.unitId);
+      const cnt = appState.transactions.filter(t => t.weekNumber === appState.activeWeekNumber && t.unitId === tx.unitId && t.type === tx.type).length + 1;
+      appState.transactions.push({ ...tx, id: 'tx-' + Date.now(), ref: `${u ? u.code : 'UN'}-${tx.type === 'income' ? 'M' : 'K'}-${String(cnt).padStart(3, '0')}` });
+      saveState();
+      renderAll();
+      showToast('Transaction duplicated.');
+    }
+    function deleteTransaction(id) {
+      appState.transactions = appState.transactions.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+      showToast('Transaction deleted.');
+    }
+
+    function renderUnitView(u) {
+      const m = computeUnitMetrics(u.id);
+      document.getElementById('unitKpiOpening').textContent = formatUSD(m.opening);
+      document.getElementById('unitKpiIncome').textContent = formatUSD(m.income);
+      document.getElementById('unitKpiExpense').textContent = formatUSD(m.totalOut);
+      document.getElementById('unitKpiClosing').textContent = formatUSD(m.closing);
+      const depTotal = (Number(u.depositBaseline) || 0) + m.deposit;
+      const depCap = Number(u.depositCap) || 0;
+      const pct = depCap > 0 ? Math.min(100, Math.round((depTotal / depCap) * 100)) : 0;
+      document.getElementById('unitDepositText').textContent = `${formatUSD(depTotal)} / ${formatUSD(depCap)}`;
+      document.getElementById('unitDepositBar').style.width = `${pct}%`;
+      document.getElementById('unitHoldingTotalText').textContent = formatUSD(m.holding);
+      document.getElementById('unitOpProfitText').textContent = formatUSD(m.opProfit);
+      document.getElementById('unitEmpStatsTitle').textContent = `Staff Statistics — ${u.name}`;
+      const infoLbl = getUnitInfoItemName(u.id);
+      document.getElementById('unitEmpStatsSub').textContent = infoLbl
+        ? `Non-Monetary Item: "${infoLbl}" · Trend chart linked to Salary Invoices`
+        : `Set a Non-Monetary Item in Edit Unit to track performance in Salary Invoices`;
+      renderEmployeeStatsTable(u.id, 'unitEmpStatsBody');
+      document.getElementById('txUnit').value = u.id;
+      document.getElementById('formTitle').textContent = `Cashflow Entry — ${u.name}`;
+      document.getElementById('formUnitCodeBadge').textContent = u.code;
+      document.getElementById('unitLedgerTitle').textContent = `Ledger — ${u.name}`;
+      if (!document.getElementById('txDate').value) setQuickDate('txDate', 0);
+      if (!document.getElementById('editTxId').value) selectTxType(document.getElementById('txType').value || 'income');
+
+      const byDate = {};
+      m.txs.forEach(t => {
+        byDate[t.date] = byDate[t.date] || { inc: 0, out: 0 };
+        if (t.type === 'income') byDate[t.date].inc += Number(t.amount) || 0;
+        else byDate[t.date].out += Number(t.amount) || 0;
+      });
+      const ds = Object.keys(byDate).sort();
+      const chartBox = document.getElementById('dailySvgChartContainer');
+      if (!ds.length) {
+        chartBox.innerHTML = `<span class="text-xs text-slate-500">No daily chart data yet.</span>`;
+      } else {
+        const isLight = !document.documentElement.classList.contains('dark');
+        const incColor = isLight ? '#2D6A4F' : '#8FD6B3';
+        const outColor = isLight ? '#9CA69F' : '#525C56';
+        const axisColor = isLight ? '#E3E6E2' : '#262B28';
+        const labelColor = isLight ? '#4A544D' : '#B4BFB7';
+        const maxV = Math.max(100, ...ds.map(d => Math.max(byDate[d].inc, byDate[d].out)));
+        const W = 600, H = 200, pL = 50, pB = 28, pT = 16, cW = W - pL - 16, cH = H - pB - pT;
+        const step = cW / ds.length, bw = Math.min(24, Math.max(8, step * 0.28));
+        const bars = ds.map((d, i) => {
+          const cx = pL + i * step + step / 2;
+          const ih = (byDate[d].inc / maxV) * cH, oh = (byDate[d].out / maxV) * cH;
+          return `<rect x="${cx - bw - 1}" y="${pT + cH - ih}" width="${bw}" height="${ih}" rx="3" fill="${incColor}"/>
+            <rect x="${cx + 1}" y="${pT + cH - oh}" width="${bw}" height="${oh}" rx="3" fill="${outColor}"/>
+            <text x="${cx}" y="${H - 8}" text-anchor="middle" fill="${labelColor}" font-size="10">${d.slice(5)}</text>`;
+        }).join('');
+        chartBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-[210px]"><line x1="${pL}" y1="${pT + cH}" x2="${W - 10}" y2="${pT + cH}" stroke="${axisColor}"/><text x="${pL - 6}" y="${pT + 10}" text-anchor="end" fill="${labelColor}" font-size="10">${formatUSD(maxV)}</text>${bars}</svg>`;
+      }
+
+      const cats = [...new Set(m.txs.map(t => t.category))];
+      const catSel = document.getElementById('unitFilterCategory');
+      const curCat = catSel.value;
+      catSel.innerHTML = `<option value="ALL">All Categories</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (cats.includes(curCat)) catSel.value = curCat;
+
+      const ft = document.getElementById('unitFilterType').value;
+      const fc = catSel.value;
+      const q = document.getElementById('unitSearchInput').value.toLowerCase().trim();
+      let run = m.opening;
+      const rows = [...m.txs].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)).map(t => {
+        run += t.type === 'income' ? Number(t.amount) : -Number(t.amount);
+        return { ...t, run };
+      }).filter(t => (ft === 'ALL' || t.type === ft) && (fc === 'ALL' || t.category === fc) && (!q || t.ref.toLowerCase().includes(q) || t.note.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)));
+
+      document.getElementById('unitTableBody').innerHTML = rows.length ? rows.map(t => `<tr class="hover:bg-slate-800/35">
+        <td class="py-2.5 px-3 font-mono-num text-slate-400">${formatDateID(t.date)}</td>
+        <td class="py-2.5 px-3 font-mono-num font-medium text-white">${t.ref}</td>
+        <td class="py-2.5 px-3"><span class="font-medium text-white">${t.category}</span> <span class="text-slate-400">— ${t.note}</span></td>
+        <td class="py-2.5 px-3 text-right font-mono-num text-emerald-400">${t.type === 'income' ? formatUSD(t.amount) : '-'}</td>
+        <td class="py-2.5 px-3 text-right font-mono-num text-rose-400">${t.type !== 'income' ? formatUSD(t.amount) : '-'}</td>
+        <td class="py-2.5 px-3 text-right font-mono-num font-semibold text-white">${formatUSD(t.run)}</td>
+        <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
+          <button onclick="duplicateTransaction('${t.id}')" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-[10px] text-slate-400 hover:text-sky-400 cursor-pointer">Duplicate</button>
+          <button onclick="editTransaction('${t.id}')" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-[10px] text-slate-400 hover:text-white cursor-pointer">Edit</button>
+          <button onclick="deleteTransaction('${t.id}')" class="px-1.5 py-0.5 rounded hover:bg-slate-800 text-[10px] text-slate-400 hover:text-rose-400 cursor-pointer">Delete</button>
+        </td></tr>`).join('') : `<tr><td colspan="7" class="py-6 text-center text-slate-500">No unit transactions yet.</td></tr>`;
+    }
+
+    // DISCORD WEBHOOK
+    function isValidWebhook(u) { return typeof u === 'string' && /^https:\/\/(ptb\.|canary\.)?(discord\.com|discordapp\.com)\/api\/webhooks\/\d+\/[A-Za-z0-9._-]+/i.test(u.trim()); }
+    function getUnitWebhookUrl(uid) {
+      if (uid === HOLDING_EMP_ID) {
+        return isValidWebhook(appState.webhookConfig.globalUrl) ? appState.webhookConfig.globalUrl.trim() : '';
+      }
+      const uUrl = appState.webhookConfig.unitUrls?.[uid] || '';
+      return isValidWebhook(uUrl) ? uUrl.trim() : '';
+    }
+    function getUnitInvoiceWebhookUrl(uid) {
+      if (uid === HOLDING_EMP_ID) {
+        const gInv = appState.webhookConfig.globalInvoiceUrl || appState.webhookConfig.unitInvoiceUrls?.[HOLDING_EMP_ID] || '';
+        if (isValidWebhook(gInv)) return gInv.trim();
+        return getUnitWebhookUrl(HOLDING_EMP_ID);
+      }
+      const iUrl = appState.webhookConfig.unitInvoiceUrls?.[uid] || '';
+      if (isValidWebhook(iUrl)) return iUrl.trim();
+      return getUnitWebhookUrl(uid);
+    }
+    async function testWebhookUrl(rawUrl, label = 'Webhook') {
+      const url = (rawUrl || '').trim();
+      if (!isValidWebhook(url)) {
+        showToast(`Invalid ${label} URL. Use https://discord.com/api/webhooks/...`, 'error');
+        return;
+      }
+      const ok = await postEmbed(url, {
+        title: `Webhook Test • ${label}`,
+        description: `Connection from **Brothers Ltd. — Weekly Bookkeeping** is working.`,
+        color: 0x2D6A4F,
+        timestamp: new Date().toISOString()
+      });
+      showToast(ok ? `${label} test sent successfully!` : `Failed to reach ${label} webhook.`, ok ? 'success' : 'error');
+    }
+    async function sendHoldingTransactionToDiscord(tx) {
+      const url = getUnitWebhookUrl(HOLDING_EMP_ID);
+      if (!url) return;
+      const wk = appState.activeWeekNumber;
+      const txs = appState.holdingTransactions.filter(t => (t.weekNumber || wk) === wk && t.id !== tx.id);
+      let hIn = 0, hOut = 0;
+      txs.forEach(t => { if (t.type === 'income') hIn += Number(t.amount) || 0; else hOut += Number(t.amount) || 0; });
+      const balBefore = (Number(appState.holdingOpeningBalance) || 0) + (hIn - hOut);
+      const isInc = tx.type === 'income';
+      const balAfter = balBefore + (isInc ? Number(tx.amount) : -Number(tx.amount));
+      await postEmbed(url, {
+        title: `Brothers Ltd. (Holding) • ${tx.ref}`,
+        description: `Balance Before: ${formatUSD(balBefore)}\n(${tx.note || tx.category}) ${isInc ? '+' : '-'}${formatUSD(tx.amount)}\nBalance: ${formatUSD(balAfter)}`,
+        color: isInc ? 0x2D6A4F : 0xf43f5e,
+        footer: { text: `Date: ${formatDateID(tx.date)} • Ref: ${tx.ref}` },
+        timestamp: new Date().toISOString()
+      });
+    }
+    async function postEmbed(url, embed) {
+      if (!isValidWebhook(url)) return false;
+      try {
+        const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ embeds: [embed] }) });
+        return r.ok;
+      } catch { return false; }
+    }
+    async function sendSingleTransactionToDiscord(tx, balanceBefore) {
+      const url = getUnitWebhookUrl(tx.unitId);
+      if (!url) return;
+      const u = appState.units.find(x => x.id === tx.unitId);
+      const isInc = tx.type === 'income';
+      const afterBal = balanceBefore + (isInc ? tx.amount : -tx.amount);
+      await postEmbed(url, {
+        title: `${u ? u.name : tx.unitId} • ${tx.ref}`,
+        description: `Balance Before: ${formatUSD(balanceBefore)}\n(${tx.note || tx.category}) ${isInc ? '+' : '-'}${formatUSD(tx.amount)}\nBalance: ${formatUSD(afterBal)}`,
+        color: isInc ? 0x2D6A4F : 0xf43f5e,
+        footer: { text: `Date: ${formatDateID(tx.date)} • Ref: ${tx.ref}` },
+        timestamp: new Date().toISOString()
+      });
+    }
+    async function sendDailyRecapToDiscord(uid) {
+      const url = getUnitWebhookUrl(uid);
+      if (!url) { showToast('Webhook URL is not configured.', 'error'); return; }
+      const u = appState.units.find(x => x.id === uid);
+      const m = computeUnitMetrics(uid);
+      const ok = await postEmbed(url, {
+        title: `Cashflow Recap • ${u.name}`,
+        description: `Opening Balance: ${formatUSD(m.opening)}\nCash In: ${formatUSD(m.income)} | Cash Out: ${formatUSD(m.totalOut)}\nNet Profit: **${formatUSD(m.netCashflow)}**\nClosing Balance: **${formatUSD(m.closing)}**`,
+        color: m.netCashflow >= 0 ? 0x2D6A4F : 0xf43f5e,
+        timestamp: new Date().toISOString()
+      });
+      showToast(ok ? 'Recap sent to Discord.' : 'Failed to send recap.', ok ? 'success' : 'error');
+    }
+    function openWebhookModal() {
+      document.getElementById('whGlobalUrlInput').value = appState.webhookConfig.globalUrl || '';
+      document.getElementById('whGlobalInvoiceUrlInput').value = appState.webhookConfig.globalInvoiceUrl || '';
+      document.getElementById('whAutoSendTx').checked = appState.webhookConfig.autoSendOnCreate !== false;
+      document.getElementById('unitWebhookInputsContainer').innerHTML = appState.units.map(u => `
+        <div class="surface-sub bg-[#0a0c10] border border-slate-800 rounded-lg p-3 space-y-2">
+          <div class="font-medium text-white">${u.name}</div>
+          <input type="url" data-wh-unit="${u.id}" value="${appState.webhookConfig.unitUrls?.[u.id] || ''}" placeholder="Unit Cashflow Webhook..." class="w-full rounded-md bg-slate-900 border border-slate-800 px-2.5 py-1.5 font-mono text-white" />
+          <input type="url" data-wh-inv="${u.id}" value="${appState.webhookConfig.unitInvoiceUrls?.[u.id] || ''}" placeholder="Salary Invoice Webhook (.PNG)..." class="w-full rounded-md bg-slate-900 border border-slate-800 px-2.5 py-1.5 font-mono text-white" />
+        </div>`).join('');
+      document.getElementById('webhookModal').classList.remove('hidden');
+    }
+    function closeWebhookModal() { document.getElementById('webhookModal').classList.add('hidden'); }
+    function saveWebhookSettings(e) {
+      e.preventDefault();
+      appState.webhookConfig.globalUrl = document.getElementById('whGlobalUrlInput').value.trim();
+      appState.webhookConfig.globalInvoiceUrl = document.getElementById('whGlobalInvoiceUrlInput').value.trim();
+      appState.webhookConfig.autoSendOnCreate = document.getElementById('whAutoSendTx').checked;
+      appState.webhookConfig.unitUrls = {};
+      appState.webhookConfig.unitInvoiceUrls = {};
+      document.querySelectorAll('[data-wh-unit]').forEach(el => { if (el.value.trim()) appState.webhookConfig.unitUrls[el.dataset.whUnit] = el.value.trim(); });
+      document.querySelectorAll('[data-wh-inv]').forEach(el => { if (el.value.trim()) appState.webhookConfig.unitInvoiceUrls[el.dataset.whInv] = el.value.trim(); });
+      saveState();
+      closeWebhookModal();
+      showToast('Webhooks saved.');
+    }
+
+    // DAFTAR PEGAWAI & TINGKATAN JABATAN
+    function getRoleLevelsMap() { appState.roleLevels = appState.roleLevels || {}; return appState.roleLevels; }
+    function getSortedRoles(extraRole = '') {
+      const levels = getRoleLevelsMap();
+      const names = new Set(Object.keys(levels));
+      if (extraRole) names.add(extraRole);
+      return [...names].filter(Boolean).sort((a, b) => (Number(levels[a]) || 1) - (Number(levels[b]) || 1) || a.localeCompare(b, 'id'));
+    }
+    function getRoleRank(roleName) { return Number(getRoleLevelsMap()[roleName]) || 1; }
+    function syncRoleDropdowns(selectedGroupRole = '', selectedUnitRole = '') {
+      const gSel = document.getElementById('newGroupEmpRoleSelect');
+      const uSel = document.getElementById('newUnitEmpRoleSelect');
+      const roles = getSortedRoles(selectedGroupRole || selectedUnitRole);
+      const buildHtml = (curVal) => roles.length
+        ? roles.map(r => `<option value="${r}" ${r === curVal ? 'selected' : ''}>Lv.${getRoleRank(r)} — ${r}</option>`).join('')
+        : `<option value="">-- No roles yet --</option>`;
+      if (gSel) gSel.innerHTML = buildHtml(selectedGroupRole || gSel.value);
+      if (uSel) uSel.innerHTML = buildHtml(selectedUnitRole || uSel.value);
+    }
+    function toggleGroupRoleBox() { document.getElementById('groupCustomRoleBox').classList.toggle('hidden'); }
+    function toggleUnitRoleBox() { document.getElementById('unitCustomRoleBox').classList.toggle('hidden'); }
+    function addRoleOption(rawRole, rawRank, scope) {
+      const role = (rawRole || '').trim();
+      const rank = Math.max(1, Math.round(Number(rawRank) || 1));
+      if (!role) { showToast('Please enter a role name first.', 'error'); return; }
+      appState.roleLevels = getRoleLevelsMap();
+      appState.roleLevels[role] = rank;
+      saveState();
+      if (scope === 'group') {
+        syncRoleDropdowns(role, '');
+        document.getElementById('newGroupRoleInput').value = '';
+        document.getElementById('newGroupRoleRankInput').value = String(rank + 1);
+        document.getElementById('groupCustomRoleBox').classList.add('hidden');
+      } else {
+        syncRoleDropdowns('', role);
+        document.getElementById('newUnitRoleInput').value = '';
+        document.getElementById('newUnitRoleRankInput').value = String(rank + 1);
+        document.getElementById('unitCustomRoleBox').classList.add('hidden');
+      }
+      showToast(`Role "${role}" (Lv.${rank}) saved.`);
+    }
+    function deleteSelectedRole(scope) {
+      const selId = scope === 'group' ? 'newGroupEmpRoleSelect' : 'newUnitEmpRoleSelect';
+      const role = (document.getElementById(selId)?.value || '').trim();
+      if (!role) { showToast('Select a role to delete.', 'error'); return; }
+      delete getRoleLevelsMap()[role];
+      Object.keys(appState.unitEmployees || {}).forEach(uid => {
+        (appState.unitEmployees[uid] || []).forEach(emp => { if (emp.role === role) emp.role = ''; });
+      });
+      saveState();
+      syncRoleDropdowns();
+      if (!document.getElementById('employeeModal').classList.contains('hidden')) renderUnitEmployeeList(document.getElementById('empModalUnitId').value);
+      if (!document.getElementById('groupEmployeeModal').classList.contains('hidden')) renderGroupEmployeeList();
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) syncInvoiceEmployeeDropdown(document.getElementById('invUnitSelect').value);
+      renderAll();
+      showToast(`Role "${role}" deleted.`);
+    }
+    function updateEmployeeRole(uid, empId, newRole) {
+      if (!newRole) return;
+      const emp = getUnitEmployees(uid).find(x => x.id === empId);
+      if (!emp) return;
+      emp.role = newRole;
+      saveState();
+      syncRoleDropdowns();
+      if (!document.getElementById('employeeModal').classList.contains('hidden')) renderUnitEmployeeList(document.getElementById('empModalUnitId').value);
+      if (!document.getElementById('groupEmployeeModal').classList.contains('hidden')) renderGroupEmployeeList();
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) syncInvoiceEmployeeDropdown(document.getElementById('invUnitSelect').value);
+      renderAll();
+      showToast(`${emp.name}'s role updated to ${newRole} (Lv.${getRoleRank(newRole)}).`);
+    }
+    function getUnitEmployees(uid) {
+      appState.unitEmployees = appState.unitEmployees || {};
+      return Array.isArray(appState.unitEmployees[uid]) ? appState.unitEmployees[uid] : [];
+    }
+    function openEmployeeModal(uid) {
+      const u = appState.units.find(x => x.id === uid) || appState.units[0];
+      document.getElementById('empModalUnitId').value = u.id;
+      document.getElementById('empModalTitle').textContent = `Staff List — ${u.name}`;
+      syncRoleDropdowns();
+      renderUnitEmployeeList(u.id);
+      document.getElementById('employeeModal').classList.remove('hidden');
+    }
+    function closeEmployeeModal() { document.getElementById('employeeModal').classList.add('hidden'); }
+    function renderRoleSelectHtml(uid, empId, currentRole) {
+      const roles = getSortedRoles(currentRole);
+      if (!roles.length) {
+        return `<select onchange="updateEmployeeRole('${uid}','${empId}',this.value)" class="rounded-md bg-slate-900 border border-slate-800 px-2 py-1 text-[11px] text-slate-400 cursor-pointer"><option value="">-- No roles yet --</option></select>`;
+      }
+      return `<select onchange="updateEmployeeRole('${uid}','${empId}',this.value)" class="rounded-md bg-slate-900 border border-slate-800 px-2 py-1 text-[11px] text-white cursor-pointer">${roles.map(r => `<option value="${r}" ${r === currentRole ? 'selected' : ''}>Lv.${getRoleRank(r)} — ${r}</option>`).join('')}</select>`;
+    }
+    function renderUnitEmployeeList(uid) {
+      const list = getUnitEmployees(uid);
+      const box = document.getElementById('unitEmployeeListContainer');
+      box.innerHTML = list.length ? list.map(emp => `
+        <div class="surface-sub bg-[#0a0c10] border border-slate-800 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-medium text-white">${emp.name}</div>
+            <div class="text-[11px] text-slate-400">${emp.role ? `${emp.role} (Lv.${getRoleRank(emp.role)})` : 'No role assigned'}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${renderRoleSelectHtml(uid, emp.id, emp.role)}
+            <button type="button" onclick="deleteUnitEmployee('${uid}','${emp.id}')" class="px-2 py-1 rounded-md border border-slate-700 hover:text-rose-400 text-slate-400 text-[11px] cursor-pointer">Delete</button>
+          </div>
+        </div>`).join('') : `<div class="text-center text-slate-500 py-4">No employees registered in this unit.</div>`;
+    }
+    function addUnitEmployee(e) {
+      e.preventDefault();
+      const uid = document.getElementById('empModalUnitId').value;
+      const name = document.getElementById('newUnitEmpName').value.trim();
+      const role = (document.getElementById('newUnitEmpRoleSelect').value || '').trim();
+      if (!name) return;
+      appState.unitEmployees = appState.unitEmployees || {};
+      appState.unitEmployees[uid] = appState.unitEmployees[uid] || [];
+      appState.unitEmployees[uid].push({ id: 'emp-' + Date.now(), name, role });
+      saveState();
+      document.getElementById('newUnitEmpName').value = '';
+      renderUnitEmployeeList(uid);
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) syncInvoiceEmployeeDropdown(document.getElementById('invUnitSelect').value);
+      renderAll();
+      showToast(`Employee "${name}" saved.`);
+    }
+    function deleteUnitEmployee(uid, empId) {
+      appState.unitEmployees[uid] = getUnitEmployees(uid).filter(x => x.id !== empId);
+      saveState();
+      renderUnitEmployeeList(uid);
+      if (!document.getElementById('groupEmployeeModal').classList.contains('hidden')) renderGroupEmployeeList();
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) syncInvoiceEmployeeDropdown(document.getElementById('invUnitSelect').value);
+      renderAll();
+      showToast('Employee deleted.');
+    }
+    function openGroupEmployeeModal() {
+      const sel = document.getElementById('groupEmpUnitSelect');
+      const fil = document.getElementById('groupEmpFilterUnit');
+      sel.innerHTML = `<option value="${HOLDING_EMP_ID}">Brothers Ltd. (Holding Company)</option>` + appState.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+      fil.innerHTML = `<option value="ALL">All (Holding + Units)</option><option value="${HOLDING_EMP_ID}">Brothers Ltd. (Holding)</option>` + appState.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+      syncRoleDropdowns();
+      renderGroupEmployeeList();
+      document.getElementById('groupEmployeeModal').classList.remove('hidden');
+    }
+    function closeGroupEmployeeModal() { document.getElementById('groupEmployeeModal').classList.add('hidden'); }
+    function renderGroupEmployeeList() {
+      const filterUid = document.getElementById('groupEmpFilterUnit')?.value || 'ALL';
+      const box = document.getElementById('groupEmployeeListContainer');
+      const rows = [];
+      if (filterUid === 'ALL' || filterUid === HOLDING_EMP_ID) {
+        getUnitEmployees(HOLDING_EMP_ID).forEach(emp => rows.push({ unit: { id: HOLDING_EMP_ID, name: 'Brothers Ltd.' }, emp }));
+      }
+      appState.units.forEach(u => {
+        if (filterUid !== 'ALL' && u.id !== filterUid) return;
+        getUnitEmployees(u.id).forEach(emp => rows.push({ unit: u, emp }));
+      });
+      box.innerHTML = rows.length ? rows.map(({ unit, emp }) => `
+        <div class="surface-sub bg-[#0a0c10] border border-slate-800 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-medium text-white">${emp.name}</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-medium">${unit.name}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">${emp.role ? `${emp.role} (Lv.${getRoleRank(emp.role)})` : 'No role assigned'}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${renderRoleSelectHtml(unit.id, emp.id, emp.role)}
+            <button type="button" onclick="deleteUnitEmployee('${unit.id}','${emp.id}')" class="px-2 py-1 rounded-md border border-slate-700 hover:text-rose-400 text-slate-400 text-[11px] cursor-pointer">Delete</button>
+          </div>
+        </div>`).join('') : `<div class="text-center text-slate-500 py-4">No employees registered yet.</div>`;
+    }
+    function addGroupEmployee(e) {
+      e.preventDefault();
+      const uid = document.getElementById('groupEmpUnitSelect').value;
+      const name = document.getElementById('newGroupEmpName').value.trim();
+      const role = (document.getElementById('newGroupEmpRoleSelect').value || '').trim();
+      if (!uid || !name) return;
+      appState.unitEmployees = appState.unitEmployees || {};
+      appState.unitEmployees[uid] = appState.unitEmployees[uid] || [];
+      appState.unitEmployees[uid].push({ id: 'emp-' + Date.now(), name, role });
+      saveState();
+      document.getElementById('newGroupEmpName').value = '';
+      renderGroupEmployeeList();
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) syncInvoiceEmployeeDropdown(document.getElementById('invUnitSelect').value);
+      renderAll();
+      showToast(`Employee "${name}" added.`);
+    }
+    function syncInvoiceEmployeeDropdown(uid) {
+      const list = getUnitEmployees(uid);
+      const sel = document.getElementById('invEmployeeInput');
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = list.length
+        ? list.map(emp => `<option value="${emp.name}" data-role="${emp.role || ''}">${emp.name}${emp.role ? ` — ${emp.role} (Lv.${getRoleRank(emp.role)})` : ''}</option>`).join('')
+        : `<option value="">-- Add in Staff List --</option>`;
+      if (cur && list.some(emp => emp.name === cur)) sel.value = cur;
+      handleInvoiceEmployeeSelect();
+    }
+    function handleInvoiceEmployeeSelect() {
+      const sel = document.getElementById('invEmployeeInput');
+      const opt = sel && sel.options[sel.selectedIndex];
+      document.getElementById('invRoleInput').value = opt ? (opt.getAttribute('data-role') || '') : '';
+      renderSalaryInvoiceCanvas();
+    }
+
+    // INVOICE SALARY (.PNG) + ANTREAN BATCH
+    function getUnitInfoItemName(uid) {
+      if (uid === HOLDING_EMP_ID) return ((appState.unitInfoLabels && appState.unitInfoLabels[HOLDING_EMP_ID]) || '').trim();
+      const u = appState.units.find(x => x.id === uid);
+      return (u?.infoItemName || appState.unitInfoLabels?.[uid] || '').trim();
+    }
+    function syncInvoiceInfoItemField(uid) {
+      const labelName = getUnitInfoItemName(uid);
+      const box = document.getElementById('invInfoItemBox');
+      const lbl = document.getElementById('invInfoItemLabel');
+      const inp = document.getElementById('invInfoItemValue');
+      if (!box || !lbl || !inp) return;
+      if (labelName) {
+        lbl.textContent = `${labelName}:`;
+        inp.placeholder = `Enter ${labelName}...`;
+        box.classList.remove('hidden');
+      } else {
+        inp.value = '';
+        box.classList.add('hidden');
+      }
+    }
+    function openSalaryInvoiceModal(uid) {
+      const sel = document.getElementById('invUnitSelect');
+      sel.innerHTML = `<option value="${HOLDING_EMP_ID}">Brothers Ltd. (Holding Company)</option>` + appState.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+      sel.value = (uid === HOLDING_EMP_ID || appState.units.some(u => u.id === uid)) ? uid : HOLDING_EMP_ID;
+      const isHolding = sel.value === HOLDING_EMP_ID;
+      const u = isHolding ? { id: HOLDING_EMP_ID, code: 'BL' } : appState.units.find(x => x.id === sel.value);
+      document.getElementById('invNumberInput').value = `${u.code}-SAL-W${appState.activeWeekNumber}-${String(invoiceQueue.length + 1).padStart(3, '0')}`;
+      document.getElementById('invPeriodInput').value = `Week #${appState.activeWeekNumber} (${formatDateID(appState.activeWeekStart)} - ${formatDateID(appState.activeWeekEnd)})`;
+      syncInvoiceEmployeeDropdown(u.id);
+      syncInvoiceInfoItemField(u.id);
+      renderCustomSalaryItemInputs();
+      renderInvoiceQueue();
+      document.getElementById('salaryInvoiceModal').classList.remove('hidden');
+      renderSalaryInvoiceCanvas();
+    }
+    function closeSalaryInvoiceModal() { document.getElementById('salaryInvoiceModal').classList.add('hidden'); }
+    function handleSalaryInvoiceUnitChange() {
+      const uid = document.getElementById('invUnitSelect').value;
+      const code = uid === HOLDING_EMP_ID ? 'BL' : ((appState.units.find(x => x.id === uid) || {}).code || 'UN');
+      document.getElementById('invNumberInput').value = `${code}-SAL-W${appState.activeWeekNumber}-${String(invoiceQueue.length + 1).padStart(3, '0')}`;
+      syncInvoiceEmployeeDropdown(uid);
+      syncInvoiceInfoItemField(uid);
+      renderSalaryInvoiceCanvas();
+    }
+    function renderCustomSalaryItemInputs() {
+      const box = document.getElementById('invCustomItemsContainer');
+      appState.customSalaryItems = Array.isArray(appState.customSalaryItems) ? appState.customSalaryItems : [];
+      box.innerHTML = appState.customSalaryItems.map((it, idx) => `
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
+          <input type="text" value="${it.name || ''}" oninput="updateCustomSalaryItem(${idx},'name',this.value)" placeholder="Item label..." class="flex-1 min-w-[100px] rounded-md bg-slate-900 border border-slate-800 px-2 py-1.5 text-white" />
+          <select onchange="updateCustomSalaryItem(${idx},'mode',this.value)" class="rounded-md bg-slate-900 border border-slate-800 px-1.5 py-1.5 text-white">
+            <option value="add" ${it.mode === 'add' ? 'selected' : ''}>+</option>
+            <option value="sub" ${it.mode === 'sub' ? 'selected' : ''}>-</option>
+            <option value="info" ${it.mode === 'info' ? 'selected' : ''}>Info</option>
+          </select>
+          <input type="text" value="${it.raw || ''}" oninput="updateCustomSalaryItem(${idx},'raw',this.value)" placeholder="0.00 / text" class="w-24 rounded-md bg-slate-900 border border-slate-800 px-2 py-1.5 font-mono-num text-white" />
+          <button type="button" onclick="removeCustomSalaryItemRow(${idx})" class="px-2 py-1.5 rounded-md border border-slate-700 hover:text-rose-400 text-slate-400 cursor-pointer">×</button>
+        </div>`).join('') || `<div class="text-[11px] text-slate-500">No custom items yet.</div>`;
+    }
+    function addCustomSalaryItemRow() {
+      appState.customSalaryItems = Array.isArray(appState.customSalaryItems) ? appState.customSalaryItems : [];
+      appState.customSalaryItems.push({ name: 'Bonus', mode: 'add', raw: '0' });
+      renderCustomSalaryItemInputs();
+      renderSalaryInvoiceCanvas();
+    }
+    function updateCustomSalaryItem(idx, key, val) {
+      if (!appState.customSalaryItems[idx]) return;
+      appState.customSalaryItems[idx][key] = val;
+      renderSalaryInvoiceCanvas();
+    }
+    function removeCustomSalaryItemRow(idx) {
+      appState.customSalaryItems.splice(idx, 1);
+      renderCustomSalaryItemInputs();
+      renderSalaryInvoiceCanvas();
+    }
+    function getCurrentInvoiceData() {
+      const uid = document.getElementById('invUnitSelect').value;
+      const u = uid === HOLDING_EMP_ID ? { id: HOLDING_EMP_ID, name: 'Holding Company' } : (appState.units.find(x => x.id === uid) || appState.units[0]);
+      const base = evalAmount(document.getElementById('invBaseSalaryInput').value);
+      let net = base;
+      const extras = [];
+      const infoName = getUnitInfoItemName(u.id);
+      const infoVal = (document.getElementById('invInfoItemValue')?.value || '').trim();
+      if (infoName) extras.push({ name: infoName, mode: 'info', raw: infoVal || '-', val: 0, isUnitInfo: true });
+      (appState.customSalaryItems || []).forEach(it => {
+        const val = it.mode === 'info' ? 0 : evalAmount(it.raw);
+        if (it.mode === 'add') net += val;
+        else if (it.mode === 'sub') net -= val;
+        extras.push({ name: it.name || 'Item', mode: it.mode || 'add', raw: it.raw || '', val });
+      });
+      return {
+        uid: u.id,
+        unitName: u.name,
+        inv: document.getElementById('invNumberInput').value.trim(),
+        emp: document.getElementById('invEmployeeInput').value.trim() || 'Recipient',
+        role: document.getElementById('invRoleInput').value.trim() || '-',
+        period: document.getElementById('invPeriodInput').value.trim(),
+        base, extras, net,
+        recordExp: document.getElementById('invRecordExpenseCheck').checked
+      };
+    }
+    function drawInvoiceToCanvas(d) {
+      const c = document.getElementById('salaryInvoiceCanvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, rowH = 34, dynH = Math.max(460, 345 + d.extras.length * rowH);
+      if (c.height !== dynH) c.height = dynH;
+      const H = c.height;
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#2D6A4F'; ctx.fillRect(0, 0, W, 6);
+      let headerTextX = 40;
+      if (cachedLogoImg && cachedLogoImg.complete && cachedLogoImg.naturalWidth > 0) {
+        const scale = (Number(appState.companyLogoScale) || 100) / 100;
+        const maxH = Math.max(30, Math.min(62, 42 * scale));
+        const maxW = Math.max(60, Math.min(180, maxH * (cachedLogoImg.naturalWidth / cachedLogoImg.naturalHeight)));
+        const ratio = Math.min(maxW / cachedLogoImg.naturalWidth, maxH / cachedLogoImg.naturalHeight);
+        const lw = cachedLogoImg.naturalWidth * ratio, lh = cachedLogoImg.naturalHeight * ratio;
+        ctx.drawImage(cachedLogoImg, 40, 32 + (maxH - lh) / 2, lw, lh);
+        headerTextX = 40 + lw + 16;
+      }
+      ctx.fillStyle = '#111412'; ctx.font = '700 22px Inter, sans-serif'; ctx.fillText('SALARY INVOICE', headerTextX, 52);
+      ctx.fillStyle = '#4A544D'; ctx.font = '500 12px Inter, sans-serif'; ctx.fillText(`Brothers Ltd.  •  ${d.unitName}`, headerTextX, 74);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#2D6A4F'; ctx.font = '600 14px "JetBrains Mono", monospace'; ctx.fillText(d.inv, W - 40, 50);
+      ctx.fillStyle = '#4A544D'; ctx.font = '500 12px Inter, sans-serif'; ctx.fillText(`Period: ${d.period || '-'}`, W - 40, 72); ctx.textAlign = 'left';
+      ctx.strokeStyle = '#E3E6E2'; ctx.beginPath(); ctx.moveTo(40, 96); ctx.lineTo(W - 40, 96); ctx.stroke();
+      ctx.fillStyle = '#F7F8F6'; ctx.fillRect(40, 114, W - 80, 66); ctx.strokeStyle = '#E3E6E2'; ctx.strokeRect(40, 114, W - 80, 66);
+      ctx.fillStyle = '#4A544D'; ctx.font = '600 10px Inter, sans-serif'; ctx.fillText('PAYEE / RECIPIENT', 56, 136);
+      ctx.fillStyle = '#111412'; ctx.font = '700 17px Inter, sans-serif'; ctx.fillText(d.emp, 56, 162);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#4A544D'; ctx.font = '600 10px Inter, sans-serif'; ctx.fillText('POSITION / DIVISION', W - 56, 136);
+      ctx.fillStyle = '#111412'; ctx.font = '500 14px Inter, sans-serif'; ctx.fillText(d.role, W - 56, 161); ctx.textAlign = 'left';
+      let y = 204;
+      ctx.fillStyle = '#F1F3F1'; ctx.fillRect(40, y, W - 80, 32);
+      ctx.fillStyle = '#4A544D'; ctx.font = '600 11px Inter, sans-serif'; ctx.fillText('DESCRIPTION', 56, y + 20);
+      ctx.textAlign = 'right'; ctx.fillText('AMOUNT ($ USD)', W - 56, y + 20); ctx.textAlign = 'left';
+      y += 60;
+      ctx.fillStyle = '#111412'; ctx.font = '500 13px Inter, sans-serif'; ctx.fillText('Base Salary', 56, y);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#111412'; ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.fillText(formatUSD(d.base), W - 56, y); ctx.textAlign = 'left';
+      ctx.strokeStyle = '#ECEFEA'; ctx.beginPath(); ctx.moveTo(40, y + 12); ctx.lineTo(W - 40, y + 12); ctx.stroke();
+      d.extras.forEach(ex => {
+        y += rowH;
+        ctx.fillStyle = '#111412'; ctx.font = '500 13px Inter, sans-serif'; ctx.fillText(ex.name, 56, y);
+        ctx.textAlign = 'right'; ctx.fillStyle = ex.mode === 'sub' ? '#9F3A38' : (ex.mode === 'info' ? '#1E5A7A' : '#1E5039');
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText(ex.mode === 'info' ? (ex.raw || '-') : `${ex.mode === 'sub' ? '-' : '+'}${formatUSD(ex.val)}`, W - 56, y);
+        ctx.textAlign = 'left';
+        ctx.strokeStyle = '#ECEFEA'; ctx.beginPath(); ctx.moveTo(40, y + 12); ctx.lineTo(W - 40, y + 12); ctx.stroke();
+      });
+      const totalY = Math.max(y + 28, H - 108);
+      ctx.fillStyle = '#111312'; ctx.fillRect(40, totalY, W - 80, 52);
+      ctx.fillStyle = '#B4BFB7'; ctx.font = '600 12px Inter, sans-serif'; ctx.fillText('TOTAL NET PAY', 56, totalY + 31);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#8FD6B3'; ctx.font = '700 20px "JetBrains Mono", monospace'; ctx.fillText(formatUSD(d.net), W - 56, totalY + 33); ctx.textAlign = 'left';
+      ctx.fillStyle = '#5C665F'; ctx.font = '500 11px Inter, sans-serif'; ctx.fillText('This document was automatically generated by Brothers Ltd. accounting system.', 40, H - 24);
+      ctx.textAlign = 'right'; ctx.fillText(`Issued: ${formatDateID(toISODate(new Date()))}`, W - 40, H - 24); ctx.textAlign = 'left';
+      return c;
+    }
+    function renderSalaryInvoiceCanvas() { drawInvoiceToCanvas(getCurrentInvoiceData()); }
+    function queueCurrentInvoice() {
+      const d = getCurrentInvoiceData();
+      recordEmployeePerformanceFromInvoice(d);
+      invoiceQueue.push(d);
+      const code = d.uid === HOLDING_EMP_ID ? 'BL' : ((appState.units.find(x => x.id === d.uid) || {}).code || 'UN');
+      document.getElementById('invNumberInput').value = `${code}-SAL-W${appState.activeWeekNumber}-${String(invoiceQueue.length + 1).padStart(3, '0')}`;
+      document.getElementById('invBaseSalaryInput').value = '';
+      saveState();
+      renderInvoiceQueue();
+      renderSalaryInvoiceCanvas();
+      renderAll();
+      showToast(`Invoice ${d.inv} saved to queue.`);
+    }
+    function renderInvoiceQueue() {
+      document.getElementById('invQueueCount').textContent = invoiceQueue.length;
+      document.getElementById('invQueueList').innerHTML = invoiceQueue.length ? invoiceQueue.map((q, i) => `
+        <div class="flex items-center justify-between gap-2 bg-slate-900 rounded-md px-2.5 py-1.5 border border-slate-800">
+          <span class="truncate"><b class="text-white">${q.inv}</b> · ${q.emp} (${formatUSD(q.net)})</span>
+          <button type="button" onclick="removeQueuedInvoice(${i})" class="text-slate-400 hover:text-rose-400 font-bold cursor-pointer">×</button>
+        </div>`).join('') : 'No invoices in queue.';
+    }
+    function removeQueuedInvoice(idx) { invoiceQueue.splice(idx, 1); renderInvoiceQueue(); }
+    function clearInvoiceQueue() { invoiceQueue = []; renderInvoiceQueue(); }
+    function recordInvoiceAsExpenseIfNeeded(d) {
+      recordEmployeePerformanceFromInvoice(d);
+      if (!d.recordExp || d.net <= 0) return;
+      const entry = {
+        id: (d.uid === HOLDING_EMP_ID ? 'hd-sal-' : 'tx-sal-') + Date.now() + '-' + Math.floor(Math.random() * 999),
+        weekNumber: appState.activeWeekNumber,
+        date: toISODate(new Date()),
+        type: 'expense',
+        ref: d.inv,
+        category: 'Salary / Payroll',
+        note: `Salary ${d.emp} (${d.role})`,
+        amount: d.net
+      };
+      if (d.uid === HOLDING_EMP_ID) appState.holdingTransactions.push(entry);
+      else appState.transactions.push({ ...entry, unitId: d.uid });
+    }
+    function downloadAllQueuedInvoices() {
+      const list = invoiceQueue.length ? invoiceQueue : [getCurrentInvoiceData()];
+      list.forEach((d, idx) => {
+        setTimeout(() => {
+          const c = drawInvoiceToCanvas(d);
+          const a = document.createElement('a');
+          a.download = `${d.inv || 'invoice'}_${d.emp.replace(/\s+/g, '_')}.png`;
+          a.href = c.toDataURL('image/png');
+          a.click();
+          recordInvoiceAsExpenseIfNeeded(d);
+          if (idx === list.length - 1) { saveState(); renderAll(); showToast(`${list.length} invoice(s) downloaded.`); }
+        }, idx * 250);
+      });
+    }
+    async function sendAllQueuedInvoicesToDiscord() {
+      const list = invoiceQueue.length ? invoiceQueue : [getCurrentInvoiceData()];
+      let sent = 0;
+      for (const d of list) {
+        const url = getUnitInvoiceWebhookUrl(d.uid);
+        if (!url) continue;
+        const c = drawInvoiceToCanvas(d);
+        const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+        if (!blob) continue;
+        const fd = new FormData();
+        fd.append('file', blob, `${d.inv || 'invoice'}.png`);
+        fd.append('payload_json', JSON.stringify({ embeds: [{ title: `Salary Invoice • ${d.unitName} (${d.inv})`, description: `Recipient: **${d.emp}** (${d.role})\nTotal Net Pay: **${formatUSD(d.net)}**`, color: 0x2D6A4F }] }));
+        try {
+          const r = await fetch(url, { method: 'POST', body: fd });
+          if (r.ok) { sent++; recordInvoiceAsExpenseIfNeeded(d); }
+        } catch {}
+      }
+      saveState();
+      renderAll();
+      showToast(sent > 0 ? `${sent}/${list.length} invoice(s) sent to Discord.` : 'Failed to send / webhook not configured.', sent > 0 ? 'success' : 'error');
+    }
+
+    // SALDO AWAL, CLOSE WEEK, EDIT/HAPUS UNIT
+    function openOpeningModal() {
+      document.getElementById('openingInputsContainer').innerHTML = appState.units.map(u => {
+        const val = getUnitOpeningBalance(u.id, appState.activeWeekNumber);
+        return `<div><label class="block font-medium text-slate-300 mb-1">${u.name}</label>
+          <input type="number" step="0.01" data-open-unit="${u.id}" value="${val}" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 font-mono-num text-white" /></div>`;
+      }).join('');
+      document.getElementById('openingModal').classList.remove('hidden');
+    }
+    function closeOpeningModal() { document.getElementById('openingModal').classList.add('hidden'); }
+    function saveOpeningBalances(e) {
+      e.preventDefault();
+      document.querySelectorAll('[data-open-unit]').forEach(el => {
+        const uid = el.dataset.openUnit;
+        const v = Number(el.value) || 0;
+        if (appState.openingMode === 'manual') appState.manualPeriodOpenings[`${appState.activeWeekNumber}:${uid}`] = v;
+        else { const u = appState.units.find(x => x.id === uid); if (u) u.openingBalance = v; }
+      });
+      saveState();
+      closeOpeningModal();
+      renderAll();
+      showToast('Opening balances updated.');
+    }
+
+    function openUnitModal(uid = null) {
+      const u = uid ? appState.units.find(x => x.id === uid) : null;
+      document.getElementById('editUnitId').value = u ? u.id : '';
+      document.getElementById('unitNameInput').value = u ? u.name : '';
+      document.getElementById('unitCodeInput').value = u ? u.code : '';
+      document.getElementById('unitCapInput').value = u ? (u.depositCap || 5000) : 5000;
+      document.getElementById('unitInfoItemNameInput').value = u ? getUnitInfoItemName(u.id) : '';
+      document.getElementById('deleteUnitBtn').classList.toggle('hidden', !u || appState.units.length <= 1);
+      document.getElementById('unitModal').classList.remove('hidden');
+    }
+    function closeUnitModal() { document.getElementById('unitModal').classList.add('hidden'); }
+    function saveUnitForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('editUnitId').value;
+      const name = document.getElementById('unitNameInput').value.trim();
+      const code = document.getElementById('unitCodeInput').value.trim().toUpperCase();
+      const cap = Number(document.getElementById('unitCapInput').value) || 0;
+      const infoItemName = document.getElementById('unitInfoItemNameInput').value.trim();
+      if (!name || !code) return;
+      appState.unitInfoLabels = appState.unitInfoLabels || {};
+      if (id) {
+        const u = appState.units.find(x => x.id === id);
+        if (u) { u.name = name; u.code = code; u.depositCap = cap; u.infoItemName = infoItemName; }
+        appState.unitInfoLabels[id] = infoItemName;
+      } else {
+        const newId = 'unit-' + Date.now();
+        appState.units.push({ id: newId, name, code, openingBalance: 0, depositBaseline: 0, depositCap: cap, infoItemName });
+        appState.unitInfoLabels[newId] = infoItemName;
+      }
+      saveState();
+      closeUnitModal();
+      renderAll();
+      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) {
+        syncInvoiceInfoItemField(document.getElementById('invUnitSelect').value);
+        renderSalaryInvoiceCanvas();
+      }
+      showToast(id ? 'Unit profile updated.' : `Unit "${name}" added.`);
+    }
+    function deleteCurrentUnit() {
+      const id = document.getElementById('editUnitId').value;
+      if (!id || appState.units.length <= 1) return;
+      appState.units = appState.units.filter(u => u.id !== id);
+      if (activeWindowId === id) activeWindowId = 'consolidation';
+      saveState();
+      closeUnitModal();
+      renderAll();
+      showToast('Unit deleted.');
+    }
+
+    function openCloseWeekModal() {
+      const wk = appState.activeWeekNumber;
+      document.getElementById('cwModalTitle').textContent = `Close Week #${wk}`;
+      document.getElementById('cwSummaryList').innerHTML = appState.units.map(u => {
+        const m = computeUnitMetrics(u.id, wk);
+        return `<div class="surface-sub bg-[#0a0c10] border border-slate-800 rounded-lg px-3 py-2 flex justify-between">
+          <span class="font-medium text-white">${u.name}</span>
+          <span class="font-mono-num text-emerald-400">Closing: ${formatUSD(m.closing)}</span>
+        </div>`;
+      }).join('');
+      document.getElementById('closeWeekModal').classList.remove('hidden');
+    }
+    function closeCloseWeekModal() { document.getElementById('closeWeekModal').classList.add('hidden'); }
+    async function executeCloseWeekAndOpenNew() {
+      const wk = appState.activeWeekNumber;
+      const sendDiscord = document.getElementById('cwAutoDiscordReport').checked;
+      const autoExcel = document.getElementById('cwAutoExportExcel').checked;
+      const snapshots = {};
+      appState.units.forEach(u => {
+        const m = computeUnitMetrics(u.id, wk);
+        snapshots[u.id] = { name: u.name, openingBalance: m.opening, income: m.income, totalOut: m.totalOut, netProfit: m.netCashflow, closingBalance: m.closing };
+      });
+      if (autoExcel) exportWeeklyExcelXML();
+      appState.closedWeeks.push({ weekNumber: wk, start: appState.activeWeekStart, end: appState.activeWeekEnd, unitSnapshots: snapshots });
+      appState.units.forEach(u => { if (snapshots[u.id]) u.openingBalance = snapshots[u.id].closingBalance; });
+      appState.activeWeekNumber = wk + 1;
+      appState.activeWeekStart = addDaysISO(appState.activeWeekEnd, 1);
+      appState.activeWeekEnd = addDaysISO(appState.activeWeekStart, 6);
+      saveState();
+      closeCloseWeekModal();
+      resetCurrentWeekRange();
+      showToast(`Week #${wk} closed. Week #${appState.activeWeekNumber} is now active.`);
+
+      if (sendDiscord) {
+        for (const u of appState.units) {
+          const s = snapshots[u.id];
+          const uUrl = getUnitWebhookUrl(u.id);
+          if (uUrl && s) {
+            await postEmbed(uUrl, {
+              title: `Cashflow Recap • ${u.name}`,
+              description: `Opening Balance: ${formatUSD(s.openingBalance)}\nCash In: ${formatUSD(s.income)} | Cash Out: ${formatUSD(s.totalOut)}\nNet Profit: **${formatUSD(s.netProfit)}**\nClosing Balance: **${formatUSD(s.closingBalance)}**`,
+              color: s.netProfit >= 0 ? 0x2D6A4F : 0xf43f5e,
+              footer: { text: `Close Week #${wk}` },
+              timestamp: new Date().toISOString()
+            });
+          }
+        }
+        if (isValidWebhook(appState.webhookConfig.globalUrl)) {
+          const fields = Object.values(snapshots).map(s => ({ name: s.name, value: `Revenue: ${formatUSD(s.income)} | Net Profit: **${formatUSD(s.netProfit)}** | Closing Balance: **${formatUSD(s.closingBalance)}**`, inline: false }));
+          await postEmbed(appState.webhookConfig.globalUrl, {
+            title: `Close Week #${wk}`,
+            description: `Closing balances carried over to Week #${wk + 1}`,
+            color: 0x2D6A4F, fields, timestamp: new Date().toISOString()
+          });
+        }
+      }
+    }
+
+    // EKSPOR EXCEL (.XLS MULTI-SHEET) & BACKUP/RESTORE JSON
+    function escXml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function exportWeeklyExcelXML() {
+      const meta = getCycleMeta();
+      const wk = meta.weekNumber;
+      const periodText = `Week #${wk} (${formatDateID(meta.start)} - ${formatDateID(meta.end)})`;
+
+      const stylesXml = `<Styles>
+        <Style ss:ID="Default" ss:Name="Normal">
+          <Alignment ss:Vertical="Center"/>
+          <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#1F2933"/>
+        </Style>
+        <Style ss:ID="Title">
+          <Font ss:FontName="Calibri" ss:Size="14" ss:Bold="1" ss:Color="#FFFFFF"/>
+          <Interior ss:Color="#1B4332" ss:Pattern="Solid"/>
+          <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:Indent="1"/>
+        </Style>
+        <Style ss:ID="Subtitle">
+          <Font ss:FontName="Calibri" ss:Size="10" ss:Italic="1" ss:Color="#2D6A4F"/>
+          <Interior ss:Color="#E8F2EC" ss:Pattern="Solid"/>
+          <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:Indent="1"/>
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#2D6A4F"/></Borders>
+        </Style>
+        <Style ss:ID="Header">
+          <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
+          <Interior ss:Color="#2D6A4F" ss:Pattern="Solid"/>
+          <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+          <Borders>
+            <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1B4332"/>
+            <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1B4332"/>
+            <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1B4332"/>
+            <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1B4332"/>
+          </Borders>
+        </Style>
+        <Style ss:ID="CellText">
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="CellTextAlt">
+          <Interior ss:Color="#F7F8F6" ss:Pattern="Solid"/>
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="CellCenter">
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="CellCenterAlt">
+          <Interior ss:Color="#F7F8F6" ss:Pattern="Solid"/>
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="Money">
+          <NumberFormat ss:Format="&quot;$&quot;#,##0.00;[Red]-&quot;$&quot;#,##0.00"/>
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="MoneyAlt">
+          <Interior ss:Color="#F7F8F6" ss:Pattern="Solid"/>
+          <NumberFormat ss:Format="&quot;$&quot;#,##0.00;[Red]-&quot;$&quot;#,##0.00"/>
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="MoneyPos">
+          <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#1E5039"/>
+          <NumberFormat ss:Format="&quot;$&quot;#,##0.00;[Red]-&quot;$&quot;#,##0.00"/>
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="MoneyNeg">
+          <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#9F3A38"/>
+          <NumberFormat ss:Format="&quot;$&quot;#,##0.00;[Red]-&quot;$&quot;#,##0.00"/>
+          <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E3E6E2"/></Borders>
+          <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="TotalLabel">
+          <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#111412"/>
+          <Interior ss:Color="#E8F2EC" ss:Pattern="Solid"/>
+          <Borders>
+            <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#2D6A4F"/>
+            <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="3" ss:Color="#2D6A4F"/>
+          </Borders>
+          <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="TotalMoney">
+          <Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#1B4332"/>
+          <Interior ss:Color="#E8F2EC" ss:Pattern="Solid"/>
+          <NumberFormat ss:Format="&quot;$&quot;#,##0.00;[Red]-&quot;$&quot;#,##0.00"/>
+          <Borders>
+            <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#2D6A4F"/>
+            <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="3" ss:Color="#2D6A4F"/>
+          </Borders>
+          <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+        </Style>
+      </Styles>`;
+
+      const buildCell = (val, styleId, type = null) => {
+        const dataType = type || (typeof val === 'number' ? 'Number' : 'String');
+        return `<Cell ss:StyleID="${styleId}"><Data ss:Type="${dataType}">${escXml(val)}</Data></Cell>`;
+      };
+
+      const makeSheet = (sheetName, title, colWidths, headers, dataRows, totalRow = null) => {
+        const colCount = headers.length;
+        const colsXml = colWidths.map(w => `<Column ss:Width="${w}"/>`).join('');
+        const titleRowXml = `<Row ss:Height="28"><Cell ss:MergeAcross="${colCount - 1}" ss:StyleID="Title"><Data ss:Type="String">${escXml(title)}</Data></Cell></Row>`;
+        const subRowXml = `<Row ss:Height="20"><Cell ss:MergeAcross="${colCount - 1}" ss:StyleID="Subtitle"><Data ss:Type="String">Brothers Ltd. Accounting  •  ${escXml(periodText)}  •  Exported: ${escXml(formatDateID(toISODate(new Date())))}</Data></Cell></Row>`;
+        const spacerXml = `<Row ss:Height="8"/>`;
+        const headerRowXml = `<Row ss:Height="22">${headers.map(h => buildCell(h, 'Header', 'String')).join('')}</Row>`;
+        const bodyRowsXml = dataRows.length
+          ? dataRows.map(r => `<Row ss:Height="19">${r.join('')}</Row>`).join('')
+          : `<Row ss:Height="22"><Cell ss:MergeAcross="${colCount - 1}" ss:StyleID="CellCenter"><Data ss:Type="String">No transactions recorded for this period.</Data></Cell></Row>`;
+        const totalRowXml = totalRow ? `<Row ss:Height="22">${totalRow.join('')}</Row>` : '';
+        return `<Worksheet ss:Name="${escXml(sheetName.slice(0, 31))}"><Table>${colsXml}${titleRowXml}${subRowXml}${spacerXml}${headerRowXml}${bodyRowsXml}${totalRowXml}</Table></Worksheet>`;
+      };
+
+      // 1. Sheet: Group Summary
+      let totOpen = 0, totIn = 0, totOut = 0, totNet = 0, totClose = 0;
+      const summaryBody = appState.units.map((u, idx) => {
+        const m = computeUnitMetrics(u.id, wk);
+        const alt = idx % 2 === 1;
+        totOpen += m.opening; totIn += m.income; totOut += m.totalOut; totNet += m.netCashflow; totClose += m.closing;
+        return [
+          buildCell(u.name, alt ? 'CellTextAlt' : 'CellText'),
+          buildCell(m.opening, alt ? 'MoneyAlt' : 'Money'),
+          buildCell(m.income, alt ? 'MoneyAlt' : 'Money'),
+          buildCell(m.totalOut, alt ? 'MoneyAlt' : 'Money'),
+          buildCell(m.netCashflow, m.netCashflow >= 0 ? 'MoneyPos' : 'MoneyNeg'),
+          buildCell(m.closing, alt ? 'MoneyAlt' : 'Money')
+        ];
+      });
+      const summaryTotal = [
+        buildCell('GROUP TOTAL', 'TotalLabel'),
+        buildCell(totOpen, 'TotalMoney'),
+        buildCell(totIn, 'TotalMoney'),
+        buildCell(totOut, 'TotalMoney'),
+        buildCell(totNet, 'TotalMoney'),
+        buildCell(totClose, 'TotalMoney')
+      ];
+      const summarySheet = makeSheet(
+        'Group_Summary',
+        'GROUP CASHFLOW SUMMARY — BROTHERS LTD.',
+        [170, 115, 115, 115, 115, 120],
+        ['Business Unit', 'Opening Balance', 'Cash In (+)', 'Cash Out (-)', 'Net Profit', 'Closing Balance'],
+        summaryBody,
+        summaryTotal
+      );
+
+      // 2. Sheet: Brothers Ltd. Holding Cash
+      const hTxs = appState.holdingTransactions.filter(t => (t.weekNumber || appState.activeWeekNumber) === wk);
+      let hIn = 0, hOut = 0;
+      const holdingBody = hTxs.map((t, idx) => {
+        const alt = idx % 2 === 1;
+        const isInc = t.type === 'income';
+        if (isInc) hIn += Number(t.amount) || 0; else hOut += Number(t.amount) || 0;
+        return [
+          buildCell(formatDateID(t.date), alt ? 'CellCenterAlt' : 'CellCenter'),
+          buildCell(t.ref, alt ? 'CellCenterAlt' : 'CellCenter'),
+          buildCell(isInc ? 'Income' : 'Expense', alt ? 'CellCenterAlt' : 'CellCenter'),
+          buildCell(t.category, alt ? 'CellTextAlt' : 'CellText'),
+          buildCell(t.note, alt ? 'CellTextAlt' : 'CellText'),
+          buildCell(isInc ? Number(t.amount) : 0, alt ? 'MoneyAlt' : 'Money'),
+          buildCell(!isInc ? Number(t.amount) : 0, alt ? 'MoneyAlt' : 'Money')
+        ];
+      });
+      const holdingTotal = [
+        `<Cell ss:MergeAcross="4" ss:StyleID="TotalLabel"><Data ss:Type="String">TOTAL (Net: ${escXml(formatUSD(hIn - hOut))})</Data></Cell>`,
+        buildCell(hIn, 'TotalMoney'),
+        buildCell(hOut, 'TotalMoney')
+      ];
+      const holdingSheet = makeSheet(
+        'Brothers_Ltd_Cash',
+        'HOLDING COMPANY CASH LEDGER — BROTHERS LTD.',
+        [90, 90, 75, 130, 210, 105, 105],
+        ['Date', 'Ref No.', 'Type', 'Category', 'Description', 'Cash In (+)', 'Cash Out (-)'],
+        holdingBody,
+        holdingTotal
+      );
+
+      // 3. Sheet per Business Unit
+      const unitSheets = appState.units.map(u => {
+        const m = computeUnitMetrics(u.id, wk);
+        let running = m.opening;
+        const sortedTxs = [...m.txs].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+        const body = sortedTxs.map((t, idx) => {
+          const alt = idx % 2 === 1;
+          const isInc = t.type === 'income';
+          const amt = Number(t.amount) || 0;
+          running += isInc ? amt : -amt;
+          const typeLabel = { income: 'Income', expense: 'Expense', deposit: 'Cargo Deposit', holding: 'Transfer Holding' }[t.type] || t.type;
+          return [
+            buildCell(formatDateID(t.date), alt ? 'CellCenterAlt' : 'CellCenter'),
+            buildCell(t.ref, alt ? 'CellCenterAlt' : 'CellCenter'),
+            buildCell(typeLabel, alt ? 'CellCenterAlt' : 'CellCenter'),
+            buildCell(t.category, alt ? 'CellTextAlt' : 'CellText'),
+            buildCell(t.note, alt ? 'CellTextAlt' : 'CellText'),
+            buildCell(isInc ? amt : 0, alt ? 'MoneyAlt' : 'Money'),
+            buildCell(!isInc ? amt : 0, alt ? 'MoneyAlt' : 'Money'),
+            buildCell(running, alt ? 'MoneyAlt' : 'Money')
+          ];
+        });
+        const total = [
+          `<Cell ss:MergeAcross="4" ss:StyleID="TotalLabel"><Data ss:Type="String">UNIT TOTAL (Opening: ${escXml(formatUSD(m.opening))})</Data></Cell>`,
+          buildCell(m.income, 'TotalMoney'),
+          buildCell(m.totalOut, 'TotalMoney'),
+          buildCell(m.closing, 'TotalMoney')
+        ];
+        return makeSheet(
+          `${u.code}_${u.name.replace(/[^\w ]/g, '')}`,
+          `UNIT LEDGER — ${u.name.toUpperCase()} (${u.code})`,
+          [90, 90, 105, 130, 200, 105, 105, 110],
+          ['Date', 'Ref No.', 'Type', 'Category', 'Description', 'Cash In (+)', 'Cash Out (-)', 'Running Balance'],
+          body,
+          total
+        );
+      }).join('');
+
+      const xml = `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${stylesXml}${summarySheet}${holdingSheet}${unitSheets}</Workbook>`;
+      const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Bookkeeping_BrothersLtd_W${wk}.xls`;
+      a.click();
+      showToast(`Formatted Excel Week #${wk} downloaded.`);
+    }
+    function exportFullBackupJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Backup_BrothersLtd_${toISODate(new Date())}.json`;
+      a.click();
+      showToast('JSON backup downloaded.');
+    }
+    function triggerImportBackupJSON() { document.getElementById('importJsonFileInput').click(); }
+    function handleImportBackupJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.units)) {
+            appState = { ...createDefaultState(), ...parsed };
+            saveState();
+            applyThemeMode(appState.themeMode);
+            applyCustomLogo();
+            resetCurrentWeekRange();
+            showToast('JSON backup restored successfully.');
+          }
+        } catch {
+          showToast('Invalid JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // TUTUP MODAL DENGAN TOMBOL ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      ['salaryInvoiceModal', 'webhookModal', 'closeWeekModal', 'openingModal', 'groupEmployeeModal', 'employeeModal', 'unitModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    });
+
+    // INISIALISASI
+    document.addEventListener('DOMContentLoaded', () => {
+      applyThemeMode(appState.themeMode);
+      applyCustomLogo();
+      resetCurrentWeekRange();
+      window.addEventListener('resize', applyLogoSize);
+    });
+  </script>
+</body>
+</html>
