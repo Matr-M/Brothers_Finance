@@ -2771,8 +2771,17 @@
 
     (async () => {
       try {
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const defaultFirebaseConfig = {
+          apiKey: "AIzaSyBnBOUnoiGGojik8yXFto9e_zOr5iZ33Hg",
+          authDomain: "matr-8716e.firebaseapp.com",
+          projectId: "matr-8716e",
+          storageBucket: "matr-8716e.firebasestorage.app",
+          messagingSenderId: "364393060249",
+          appId: "1:364393060249:web:b09d84b555a063dbc6e508",
+          measurementId: "G-WS64L6ZB8T"
+        };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'brothers-ltd-prod';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : defaultFirebaseConfig;
         if (!firebaseConfig) {
           setStatus('Local Only', 'bg-slate-400');
           return;
