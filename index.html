@@ -226,7 +226,7 @@
     </div>
 
     <div class="p-4 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
-      <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]"></span>LocalStorage</span>
+      <span class="flex items-center gap-1.5" id="syncStatusIndicator"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Connecting...</span>
       <button type="button" onclick="toggleThemeMode()" id="themeToggleBtn" class="px-2 py-1 rounded-md border border-slate-700 bg-slate-800 text-slate-300 font-medium cursor-pointer">Light Mode</button>
     </div>
   </aside>
@@ -1008,77 +1008,96 @@
       } catch {}
       return createDefaultState();
     })();
+    let cachedLogoImg = null;
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+      if (typeof window.__saveToCloud === 'function') {
+        window.__saveToCloud(appState);
+      }
+    }
+
+    // CORE UI HELPERS (Toast, Theme, Logo, Sidebar, Cycle & Metrics)
+    function showToast(message, type = 'success') {
+      const box = document.getElementById('toastContainer');
+      if (!box) return;
+      const el = document.createElement('div');
+      const color = type === 'error'
+        ? 'border-rose-500/60 bg-rose-950/90 text-rose-100'
+        : 'border-[#2D6A4F]/70 bg-[#171A18] text-[#F5F7F6]';
+      el.className = `pointer-events-auto rounded-lg border px-3.5 py-2 text-xs font-medium shadow-lg transition-opacity duration-200 ${color}`;
+      el.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2800);
     }
 
     function applyThemeMode(mode) {
-      document.documentElement.classList.toggle('dark', mode !== 'light');
+      const isDark = mode !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
       const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = mode === 'light' ? 'Dark Mode' : 'Light Mode';
+      if (btn) btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
     }
-    let cachedLogoImg = null;
-    function getUiScaleFactor() {
-      const w = window.innerWidth || 1280;
-      const dpr = Math.min(1.25, Math.max(0.9, window.devicePixelRatio || 1));
-      const viewportFactor = w < 640 ? 0.9 : w > 1600 ? 1.08 : 1;
-      return viewportFactor * (dpr > 1.1 ? 0.96 : 1);
+    function toggleThemeMode() {
+      appState.themeMode = appState.themeMode === 'light' ? 'dark' : 'light';
+      saveState();
+      applyThemeMode(appState.themeMode);
+      renderAll();
     }
-    function applyLogoSize() {
-      const scalePct = Math.max(70, Math.min(150, Number(appState.companyLogoScale) || 100));
-      const ratio = Math.max(0.55, Math.min(2.6, Number(appState.companyLogoRatio) || 1));
-      const uiFactor = getUiScaleFactor();
-      const baseHeight = 36 * (scalePct / 100) * uiFactor;
-      const heightPx = Math.max(26, Math.min(56, Math.round(baseHeight)));
-      const widthPx = Math.max(heightPx, Math.min(160, Math.round(heightPx * ratio)));
 
+    function toggleSidebar() {
+      const sb = document.getElementById('appSidebar');
+      if (sb) sb.classList.toggle('-translate-x-full');
+    }
+    function scrollToEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function setQuickDate(inputId, offsetDays = 0) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      el.value = toISODate(d);
+    }
+    function addPresetAmount(inputId, addVal) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const cur = evalAmount(el.value);
+      el.value = (cur + addVal).toFixed(2);
+    }
+
+    function applyLogoSize() {
+      const scale = Math.max(70, Math.min(150, Number(appState.companyLogoScale) || 100));
       const frame = document.getElementById('sidebarLogoFrame');
-      const imgEl = document.getElementById('sidebarLogoImg');
-      const range = document.getElementById('logoSizeRange');
-      const label = document.getElementById('logoSizeLabel');
-      if (frame) {
-        frame.style.height = `${heightPx}px`;
-        frame.style.width = appState.companyLogoDataUrl ? `${widthPx}px` : `${heightPx}px`;
-      }
-      if (imgEl && appState.companyLogoDataUrl) {
-        imgEl.style.height = '100%';
-        imgEl.style.width = '100%';
-      }
-      if (range) range.value = String(scalePct);
-      if (label) label.textContent = `${scalePct}%`;
+      const rng = document.getElementById('logoSizeRange');
+      const lbl = document.getElementById('logoSizeLabel');
+      if (frame) frame.style.height = `${Math.round(36 * (scale / 100))}px`;
+      if (rng) rng.value = String(scale);
+      if (lbl) lbl.textContent = `${scale}%`;
     }
     function handleLogoSizeChange(val) {
-      appState.companyLogoScale = Math.max(70, Math.min(150, Number(val) || 100));
+      appState.companyLogoScale = Number(val) || 100;
       saveState();
       applyLogoSize();
       if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) renderSalaryInvoiceCanvas();
     }
     function applyCustomLogo() {
-      const dataUrl = appState.companyLogoDataUrl || '';
-      const imgEl = document.getElementById('sidebarLogoImg');
-      const fbEl = document.getElementById('sidebarLogoFallback');
+      const img = document.getElementById('sidebarLogoImg');
+      const fb = document.getElementById('sidebarLogoFallback');
       const rmBtn = document.getElementById('removeLogoBtn');
-      if (dataUrl) {
-        if (imgEl) { imgEl.src = dataUrl; imgEl.classList.remove('hidden'); }
-        if (fbEl) fbEl.classList.add('hidden');
+      const dataUrl = appState.companyLogoDataUrl || '';
+      if (dataUrl && img && fb) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        fb.classList.add('hidden');
         if (rmBtn) rmBtn.classList.remove('hidden');
-        const im = new Image();
-        im.onload = () => {
-          cachedLogoImg = im;
-          if (im.naturalWidth && im.naturalHeight) {
-            appState.companyLogoRatio = im.naturalWidth / im.naturalHeight;
-            saveState();
-          }
-          applyLogoSize();
-          if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) renderSalaryInvoiceCanvas();
-        };
-        im.src = dataUrl;
+        const tmp = new Image();
+        tmp.onload = () => { cachedLogoImg = tmp; };
+        tmp.src = dataUrl;
       } else {
-        cachedLogoImg = null;
-        appState.companyLogoRatio = 1;
-        if (imgEl) { imgEl.src = ''; imgEl.classList.add('hidden'); }
-        if (fbEl) fbEl.classList.remove('hidden');
+        if (img) { img.src = ''; img.classList.add('hidden'); }
+        if (fb) fb.classList.remove('hidden');
         if (rmBtn) rmBtn.classList.add('hidden');
+        cachedLogoImg = null;
       }
       applyLogoSize();
     }
@@ -1090,7 +1109,7 @@
         appState.companyLogoDataUrl = ev.target.result;
         saveState();
         applyCustomLogo();
-        showToast('Logo updated.');
+        showToast('Company logo updated.');
       };
       reader.readAsDataURL(file);
       e.target.value = '';
@@ -1099,182 +1118,166 @@
       appState.companyLogoDataUrl = '';
       saveState();
       applyCustomLogo();
-      if (!document.getElementById('salaryInvoiceModal').classList.contains('hidden')) renderSalaryInvoiceCanvas();
-      showToast('Logo removed.');
-    }
-    function toggleThemeMode() {
-      appState.themeMode = appState.themeMode === 'light' ? 'dark' : 'light';
-      saveState();
-      applyThemeMode(appState.themeMode);
-      renderAll();
-    }
-    function toggleSidebar() {
-      const sb = document.getElementById('appSidebar');
-      sb.classList.toggle('-translate-x-full');
-      sb.classList.toggle('lg:hidden');
-    }
-    function scrollToEl(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    function setQuickDate(elId, offsetDays) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      document.getElementById(elId).value = toISODate(d);
-    }
-    function addPresetAmount(elId, addVal) {
-      const el = document.getElementById(elId);
-      const cur = evalAmount(el.value);
-      el.value = (cur + addVal).toFixed(2);
-    }
-    function getCycleMeta() {
-      if (viewingArchiveWeekNumber !== null) {
-        const arch = appState.closedWeeks.find(w => w.weekNumber === viewingArchiveWeekNumber);
-        if (arch) return { isArchived: true, weekNumber: arch.weekNumber, start: arch.start, end: arch.end };
-      }
-      return { isArchived: false, weekNumber: appState.activeWeekNumber, start: appState.activeWeekStart, end: appState.activeWeekEnd };
-    }
-    function getUnitOpeningBalance(unitId, weekNumber) {
-      const u = appState.units.find(x => x.id === unitId);
-      if (!u) return 0;
-      if (appState.openingMode === 'manual') {
-        const k = `${weekNumber}:${unitId}`;
-        if (typeof appState.manualPeriodOpenings[k] === 'number') return appState.manualPeriodOpenings[k];
-      }
-      if (weekNumber !== appState.activeWeekNumber) {
-        const arch = appState.closedWeeks.find(w => w.weekNumber === weekNumber);
-        if (arch && arch.unitSnapshots && arch.unitSnapshots[unitId]) return Number(arch.unitSnapshots[unitId].openingBalance) || 0;
-      }
-      return Number(u.openingBalance) || 0;
-    }
-    function computeUnitMetrics(unitId, weekNumber = null) {
-      const wk = weekNumber !== null ? weekNumber : getCycleMeta().weekNumber;
-      const opening = getUnitOpeningBalance(unitId, wk);
-      const s = document.getElementById('filterStartDate')?.value || '';
-      const e = document.getElementById('filterEndDate')?.value || '';
-      const txs = appState.transactions.filter(t => {
-        if ((t.weekNumber || appState.activeWeekNumber) !== wk || t.unitId !== unitId) return false;
-        if (weekNumber === null && s && t.date < s) return false;
-        if (weekNumber === null && e && t.date > e) return false;
-        return true;
-      });
-      let income = 0, expense = 0, deposit = 0, holding = 0;
-      txs.forEach(t => {
-        const a = Number(t.amount) || 0;
-        if (t.type === 'income') income += a;
-        else if (t.type === 'expense') expense += a;
-        else if (t.type === 'deposit') deposit += a;
-        else if (t.type === 'holding') holding += a;
-      });
-      const totalOut = expense + deposit + holding;
-      const netCashflow = income - totalOut;
-      const opProfit = income - expense;
-      return { opening, income, expense, deposit, holding, totalOut, netCashflow, opProfit, closing: opening + netCashflow, txs };
-    }
-    function showToast(msg, type = 'success') {
-      const c = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      const cls = type === 'error'
-        ? 'bg-[#171A18] border-rose-500/50 text-rose-300'
-        : 'bg-[#171A18] border-[#2D6A4F] text-emerald-300';
-      el.className = `pointer-events-auto px-3.5 py-2 rounded-lg border text-xs font-medium ${cls}`;
-      el.textContent = msg;
-      c.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      showToast('Company logo removed.');
     }
 
-    function switchWindow(winId) {
-      activeWindowId = (winId !== 'consolidation' && !appState.units.some(u => u.id === winId)) ? 'consolidation' : winId;
-      resetForm();
-      renderAll();
-    }
-    function popOutCurrentWindow() {
-      const w = window.open('', `win_${activeWindowId}`, 'width=1280,height=840,resizable=yes,scrollbars=yes');
-      if (!w) { showToast('Pop-up blocked by browser.', 'error'); return; }
-      saveState();
-      w.document.open();
-      w.document.write('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
-      w.document.close();
-    }
-    function showAllDates() {
-      document.getElementById('filterStartDate').value = '';
-      document.getElementById('filterEndDate').value = '';
-      renderAll();
-    }
-    function resetCurrentWeekRange() {
-      const m = getCycleMeta();
-      document.getElementById('filterStartDate').value = m.start;
-      document.getElementById('filterEndDate').value = m.end;
-      renderAll();
-    }
-    function setOpeningMode(mode) {
-      appState.openingMode = mode;
-      saveState();
-      renderAll();
+    function getCycleMeta() {
+      if (viewingArchiveWeekNumber !== null) {
+        const w = (appState.closedWeeks || []).find(x => x.weekNumber === viewingArchiveWeekNumber);
+        if (w) return { weekNumber: w.weekNumber, start: w.start, end: w.end, isArchived: true };
+      }
+      return {
+        weekNumber: appState.activeWeekNumber,
+        start: appState.activeWeekStart,
+        end: appState.activeWeekEnd,
+        isArchived: false
+      };
     }
     function handleCycleSelectChange() {
-      const v = document.getElementById('weekCycleSelector').value;
-      viewingArchiveWeekNumber = v === 'active' ? null : parseInt(v, 10);
+      const val = document.getElementById('weekCycleSelector')?.value;
+      if (!val || val === 'active') viewingArchiveWeekNumber = null;
+      else viewingArchiveWeekNumber = Number(val);
       resetCurrentWeekRange();
     }
     function switchToActiveWeek() {
       viewingArchiveWeekNumber = null;
       resetCurrentWeekRange();
     }
-    function resetUnitFilters() {
-      document.getElementById('unitFilterType').value = 'ALL';
-      document.getElementById('unitFilterCategory').value = 'ALL';
-      document.getElementById('unitSearchInput').value = '';
+    function showAllDates() {
+      const s = document.getElementById('filterStartDate');
+      const e = document.getElementById('filterEndDate');
+      if (s) s.value = '';
+      if (e) e.value = '';
       renderAll();
+    }
+    function resetCurrentWeekRange() {
+      const meta = getCycleMeta();
+      const s = document.getElementById('filterStartDate');
+      const e = document.getElementById('filterEndDate');
+      if (s) s.value = meta.start || '';
+      if (e) e.value = meta.end || '';
+      renderAll();
+    }
+    function resetUnitFilters() {
+      const ft = document.getElementById('unitFilterType');
+      const fc = document.getElementById('unitFilterCategory');
+      const qs = document.getElementById('unitSearchInput');
+      if (ft) ft.value = 'ALL';
+      if (fc) fc.value = 'ALL';
+      if (qs) qs.value = '';
+      renderAll();
+    }
+    function setOpeningMode(mode) {
+      appState.openingMode = mode === 'manual' ? 'manual' : 'carryover';
+      saveState();
+      renderAll();
+    }
+    function getUnitOpeningBalance(uid, weekNum = getCycleMeta().weekNumber) {
+      if (appState.openingMode === 'manual') {
+        const key = `${weekNum}:${uid}`;
+        if (appState.manualPeriodOpenings && appState.manualPeriodOpenings[key] !== undefined) {
+          return Number(appState.manualPeriodOpenings[key]) || 0;
+        }
+      }
+      const u = appState.units.find(x => x.id === uid);
+      return Number(u?.openingBalance) || 0;
+    }
+    function computeUnitMetrics(uid, weekNum = getCycleMeta().weekNumber) {
+      const fS = document.getElementById('filterStartDate')?.value || '';
+      const fE = document.getElementById('filterEndDate')?.value || '';
+      const opening = getUnitOpeningBalance(uid, weekNum);
+      const txs = (appState.transactions || []).filter(t => {
+        if (t.unitId !== uid) return false;
+        if ((t.weekNumber || appState.activeWeekNumber) !== weekNum) return false;
+        if (fS && t.date < fS) return false;
+        if (fE && t.date > fE) return false;
+        return true;
+      });
+      let income = 0, expense = 0, deposit = 0, holding = 0;
+      txs.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        if (t.type === 'income') income += amt;
+        else if (t.type === 'expense') expense += amt;
+        else if (t.type === 'deposit') deposit += amt;
+        else if (t.type === 'holding') holding += amt;
+      });
+      const totalOut = expense + deposit + holding;
+      const netCashflow = income - totalOut;
+      const opProfit = income - expense;
+      const closing = opening + netCashflow;
+      return { opening, income, expense, deposit, holding, totalOut, netCashflow, opProfit, closing, txs };
+    }
+
+    function selectActiveWindow(winId) {
+      activeWindowId = winId;
+      const sb = document.getElementById('appSidebar');
+      if (sb && window.innerWidth < 1024) sb.classList.add('-translate-x-full');
+      renderAll();
+    }
+    function popOutCurrentWindow() {
+      window.open(window.location.href, '_blank', 'noopener');
     }
 
     function renderAll() {
       const meta = getCycleMeta();
-      document.getElementById('sidebarCycleText').textContent = meta.isArchived ? `Archive Week #${meta.weekNumber}` : `Week #${meta.weekNumber} · Active`;
-      document.getElementById('sidebarArchiveCount').textContent = `${appState.closedWeeks.length} archived`;
+      const sidebarCycle = document.getElementById('sidebarCycleText');
+      const archCount = document.getElementById('sidebarArchiveCount');
+      if (sidebarCycle) sidebarCycle.textContent = meta.isArchived ? `Week #${meta.weekNumber} · Archived` : `Week #${appState.activeWeekNumber} · Active`;
+      if (archCount) archCount.textContent = `${(appState.closedWeeks || []).length} archived`;
+
+      const archBanner = document.getElementById('archivedWeekBanner');
+      if (archBanner) archBanner.classList.toggle('hidden', !meta.isArchived);
+
+      const cycleSel = document.getElementById('weekCycleSelector');
+      if (cycleSel) {
+        const archivedOpts = [...(appState.closedWeeks || [])].sort((a, b) => b.weekNumber - a.weekNumber)
+          .map(w => `<option value="${w.weekNumber}" ${viewingArchiveWeekNumber === w.weekNumber ? 'selected' : ''}>Week #${w.weekNumber} (Archived)</option>`).join('');
+        cycleSel.innerHTML = `<option value="active" ${viewingArchiveWeekNumber === null ? 'selected' : ''}>Week #${appState.activeWeekNumber} (Active)</option>${archivedOpts}`;
+      }
+
+      const modeCarry = document.getElementById('modeCarryBtn');
+      const modeManual = document.getElementById('modeManualBtn');
+      const isManual = appState.openingMode === 'manual';
+      if (modeCarry && modeManual) {
+        modeCarry.className = `px-2.5 py-1 rounded-md font-medium cursor-pointer ${!isManual ? 'bg-emerald-600 text-white' : 'border border-slate-800 bg-slate-900 text-slate-400'}`;
+        modeManual.className = `px-2.5 py-1 rounded-md font-medium cursor-pointer ${isManual ? 'bg-emerald-600 text-white' : 'border border-slate-800 bg-slate-900 text-slate-400'}`;
+      }
 
       const nav = document.getElementById('sidebarWindowNav');
-      const items = [
-        { id: 'consolidation', label: 'Brothers Ltd.', sub: 'Group Consolidation', code: 'HQ' },
-        ...appState.units.map(u => {
-          const m = computeUnitMetrics(u.id);
-          return { id: u.id, label: u.name, sub: `${formatUSD(m.closing)} · ${m.txs.length} tx`, code: u.code };
-        })
-      ];
-      nav.innerHTML = items.map(it => {
-        const act = activeWindowId === it.id;
-        return `<button type="button" onclick="switchWindow('${it.id}')" class="w-full px-2.5 py-2 rounded-lg border text-left flex items-center justify-between gap-2 transition cursor-pointer ${act ? 'active-unit-pill border-emerald-500/40 font-semibold' : 'bg-transparent border-transparent text-slate-300 hover:bg-slate-800/60'}">
-          <div class="min-w-0">
-            <div class="text-xs truncate">${it.label}</div>
-            <div class="text-[10px] text-slate-500 font-mono-num truncate">${it.sub}</div>
-          </div>
-          <span class="px-1.5 py-0.5 rounded bg-slate-800/80 text-[10px] font-mono-num text-slate-400">${it.code}</span>
-        </button>`;
-      }).join('');
+      if (nav) {
+        const mkBtn = (id, label, badge) => {
+          const act = activeWindowId === id;
+          return `<button type="button" onclick="selectActiveWindow('${id}')" class="w-full py-2 px-2.5 rounded-lg border text-xs font-medium flex items-center justify-between gap-2 transition cursor-pointer ${act ? 'active-unit-pill' : 'border-transparent hover:bg-slate-800/70 text-slate-300'}">
+            <span class="truncate">${label}</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num bg-slate-800/70 text-slate-400 shrink-0">${badge}</span>
+          </button>`;
+        };
+        nav.innerHTML = mkBtn('consolidation', 'Brothers Ltd.', 'HQ') +
+          appState.units.map(u => {
+            const cnt = appState.transactions.filter(t => t.unitId === u.id && (t.weekNumber || appState.activeWeekNumber) === meta.weekNumber).length;
+            return mkBtn(u.id, u.name, cnt);
+          }).join('');
+      }
 
-      const sel = document.getElementById('weekCycleSelector');
-      sel.innerHTML = [`<option value="active">Week #${appState.activeWeekNumber} (Active)</option>`, ...[...appState.closedWeeks].reverse().map(w => `<option value="${w.weekNumber}">Archive Week #${w.weekNumber}</option>`)].join('');
-      sel.value = viewingArchiveWeekNumber !== null ? String(viewingArchiveWeekNumber) : 'active';
-      document.getElementById('archivedWeekBanner').classList.toggle('hidden', !meta.isArchived);
-      document.getElementById('modeCarryBtn').className = appState.openingMode === 'carryover'
-        ? 'px-2.5 py-1 rounded-md font-medium bg-[#2D6A4F]/20 text-emerald-400 cursor-pointer'
-        : 'px-2.5 py-1 rounded-md font-medium text-slate-500 hover:text-slate-300 cursor-pointer';
-      document.getElementById('modeManualBtn').className = appState.openingMode === 'manual'
-        ? 'px-2.5 py-1 rounded-md font-medium bg-[#2D6A4F]/20 text-emerald-400 cursor-pointer'
-        : 'px-2.5 py-1 rounded-md font-medium text-slate-500 hover:text-slate-300 cursor-pointer';
+      const consView = document.getElementById('consolidationView');
+      const unitView = document.getElementById('unitCashflowView');
+      const hdrTitle = document.getElementById('mainHeaderTitle');
+      const hdrSub = document.getElementById('mainHeaderSub');
+      if (activeWindowId !== 'consolidation' && !appState.units.some(u => u.id === activeWindowId)) {
+        activeWindowId = 'consolidation';
+      }
+      if (hdrSub) hdrSub.textContent = `Week #${meta.weekNumber} · ${formatDateID(meta.start)} – ${formatDateID(meta.end)}`;
 
       if (activeWindowId === 'consolidation') {
-        document.getElementById('mainHeaderTitle').textContent = 'Brothers Ltd. — Consolidation';
-        document.getElementById('mainHeaderSub').textContent = `Week #${meta.weekNumber} · ${formatDateID(meta.start)} to ${formatDateID(meta.end)}`;
-        document.getElementById('consolidationView').classList.remove('hidden');
-        document.getElementById('unitCashflowView').classList.add('hidden');
+        if (consView) consView.classList.remove('hidden');
+        if (unitView) unitView.classList.add('hidden');
+        if (hdrTitle) hdrTitle.textContent = 'Brothers Ltd. — Consolidation';
         renderConsolidationView();
       } else {
-        const u = appState.units.find(x => x.id === activeWindowId) || appState.units[0];
-        document.getElementById('mainHeaderTitle').textContent = u.name;
-        document.getElementById('mainHeaderSub').textContent = `Business Unit (${u.code}) · Week #${meta.weekNumber}`;
-        document.getElementById('consolidationView').classList.add('hidden');
-        document.getElementById('unitCashflowView').classList.remove('hidden');
+        const u = appState.units.find(x => x.id === activeWindowId);
+        if (consView) consView.classList.add('hidden');
+        if (unitView) unitView.classList.remove('hidden');
+        if (hdrTitle) hdrTitle.textContent = `${u.name} — Business Unit`;
         renderUnitView(u);
       }
     }
@@ -2751,6 +2754,106 @@
       resetCurrentWeekRange();
       window.addEventListener('resize', applyLogoSize);
     });
+  </script>
+
+  <!-- Cloud Storage Sync Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const statusEl = document.getElementById('syncStatusIndicator');
+    const setStatus = (text, colorClass) => {
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${colorClass}"></span>${text}`;
+      }
+    };
+
+    (async () => {
+      try {
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        if (!firebaseConfig) {
+          setStatus('Local Only', 'bg-slate-400');
+          return;
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) {
+          setStatus('Local Only', 'bg-slate-400');
+          return;
+        }
+
+        const stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'brothers_ledger', 'state');
+        let isApplyingRemote = false;
+        let saveTimer = null;
+
+        window.__saveToCloud = (data) => {
+          if (isApplyingRemote || !auth.currentUser) return;
+          clearTimeout(saveTimer);
+          setStatus('Syncing...', 'bg-amber-400');
+          saveTimer = setTimeout(async () => {
+            try {
+              const payload = JSON.stringify(data);
+              await setDoc(stateDocRef, { payload, updatedAt: new Date().toISOString() });
+              setStatus('Cloud Synced', 'bg-[#2D6A4F]');
+            } catch (err) {
+              console.error('Cloud save error:', err);
+              setStatus('Sync Error', 'bg-rose-400');
+            }
+          }, 300);
+        };
+
+        onSnapshot(
+          stateDocRef,
+          (snap) => {
+            if (!snap.exists()) {
+              setStatus('Cloud Synced', 'bg-[#2D6A4F]');
+              // Seed cloud with current local state if cloud is empty
+              if (auth.currentUser) {
+                setDoc(stateDocRef, { payload: JSON.stringify(appState), updatedAt: new Date().toISOString() }).catch(() => {});
+              }
+              return;
+            }
+            const raw = snap.data()?.payload;
+            if (!raw) return;
+            try {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.units)) {
+                isApplyingRemote = true;
+                appState = { ...createDefaultState(), ...parsed };
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+                applyThemeMode(appState.themeMode);
+                applyCustomLogo();
+                renderAll();
+                isApplyingRemote = false;
+                setStatus('Cloud Synced', 'bg-[#2D6A4F]');
+              }
+            } catch (err) {
+              isApplyingRemote = false;
+              console.error('Parse cloud state error:', err);
+            }
+          },
+          (err) => {
+            console.error('Cloud snapshot error:', err);
+            setStatus('Local Only', 'bg-rose-400');
+          }
+        );
+      } catch (err) {
+        console.error('Cloud init error:', err);
+        setStatus('Local Only', 'bg-slate-400');
+      }
+    })();
   </script>
 </body>
 </html>
