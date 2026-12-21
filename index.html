@@ -1142,37 +1142,37 @@
     function switchToActiveWeek() {
       viewingArchiveWeekNumber = null;
       resetCurrentWeekRange();
+    function getHoldingOpeningBalance(weekNum = getCycleMeta().weekNumber) {
+      if (appState.openingMode === 'manual') {
+        const key = `${weekNum}:${HOLDING_EMP_ID}`;
+        if (appState.manualPeriodOpenings && appState.manualPeriodOpenings[key] !== undefined) {
+          return Number(appState.manualPeriodOpenings[key]) || 0;
+        }
+      }
+      return Number(appState.holdingOpeningBalance) || 0;
     }
-    function showAllDates() {
-      const s = document.getElementById('filterStartDate');
-      const e = document.getElementById('filterEndDate');
-      if (s) s.value = '';
-      if (e) e.value = '';
-      renderAll();
-    }
-    function resetCurrentWeekRange() {
-      const meta = getCycleMeta();
-      const s = document.getElementById('filterStartDate');
-      const e = document.getElementById('filterEndDate');
-      if (s) s.value = meta.start || '';
-      if (e) e.value = meta.end || '';
-      renderAll();
-    }
-    function resetUnitFilters() {
-      const ft = document.getElementById('unitFilterType');
-      const fc = document.getElementById('unitFilterCategory');
-      const qs = document.getElementById('unitSearchInput');
-      if (ft) ft.value = 'ALL';
-      if (fc) fc.value = 'ALL';
-      if (qs) qs.value = '';
-      renderAll();
-    }
-    function setOpeningMode(mode) {
-      appState.openingMode = mode === 'manual' ? 'manual' : 'carryover';
-      saveState();
-      renderAll();
+    function computeHoldingMetrics(weekNum = getCycleMeta().weekNumber) {
+      const fS = document.getElementById('filterStartDate')?.value || '';
+      const fE = document.getElementById('filterEndDate')?.value || '';
+      const opening = getHoldingOpeningBalance(weekNum);
+      const txs = (appState.holdingTransactions || []).filter(t => {
+        if ((t.weekNumber || appState.activeWeekNumber) !== weekNum) return false;
+        if (fS && t.date < fS) return false;
+        if (fE && t.date > fE) return false;
+        return true;
+      });
+      let income = 0, expense = 0;
+      txs.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        if (t.type === 'income') income += amt;
+        else expense += amt;
+      });
+      const netCashflow = income - expense;
+      const closing = opening + netCashflow;
+      return { opening, income, expense, netCashflow, closing, txs };
     }
     function getUnitOpeningBalance(uid, weekNum = getCycleMeta().weekNumber) {
+      if (uid === HOLDING_EMP_ID) return getHoldingOpeningBalance(weekNum);
       if (appState.openingMode === 'manual') {
         const key = `${weekNum}:${uid}`;
         if (appState.manualPeriodOpenings && appState.manualPeriodOpenings[key] !== undefined) {
@@ -1252,7 +1252,9 @@
             <span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num bg-slate-800/70 text-slate-400 shrink-0">${badge}</span>
           </button>`;
         };
-        nav.innerHTML = mkBtn('consolidation', 'Brothers Ltd.', 'HQ') +
+        const hCnt = (appState.holdingTransactions || []).filter(t => (t.weekNumber || appState.activeWeekNumber) === meta.weekNumber).length;
+        nav.innerHTML = mkBtn('consolidation', 'Consolidation (All)', 'GRP') +
+          mkBtn(HOLDING_EMP_ID, 'Brothers Ltd. (HQ)', hCnt) +
           appState.units.map(u => {
             const cnt = appState.transactions.filter(t => t.unitId === u.id && (t.weekNumber || appState.activeWeekNumber) === meta.weekNumber).length;
             return mkBtn(u.id, u.name, cnt);
@@ -1263,7 +1265,7 @@
       const unitView = document.getElementById('unitCashflowView');
       const hdrTitle = document.getElementById('mainHeaderTitle');
       const hdrSub = document.getElementById('mainHeaderSub');
-      if (activeWindowId !== 'consolidation' && !appState.units.some(u => u.id === activeWindowId)) {
+      if (activeWindowId !== 'consolidation' && activeWindowId !== HOLDING_EMP_ID && !appState.units.some(u => u.id === activeWindowId)) {
         activeWindowId = 'consolidation';
       }
       if (hdrSub) hdrSub.textContent = `Week #${meta.weekNumber} · ${formatDateID(meta.start)} – ${formatDateID(meta.end)}`;
@@ -1271,8 +1273,13 @@
       if (activeWindowId === 'consolidation') {
         if (consView) consView.classList.remove('hidden');
         if (unitView) unitView.classList.add('hidden');
-        if (hdrTitle) hdrTitle.textContent = 'Brothers Ltd. — Consolidation';
+        if (hdrTitle) hdrTitle.textContent = 'Consolidation — All Units & Holding';
         renderConsolidationView();
+      } else if (activeWindowId === HOLDING_EMP_ID) {
+        if (consView) consView.classList.remove('hidden');
+        if (unitView) unitView.classList.add('hidden');
+        if (hdrTitle) hdrTitle.textContent = 'Brothers Ltd. — Main Company (HQ)';
+        renderHoldingCompanyView();
       } else {
         const u = appState.units.find(x => x.id === activeWindowId);
         if (consView) consView.classList.add('hidden');
@@ -1282,8 +1289,25 @@
       }
     }
 
+    function renderHoldingCompanyView() {
+      const hm = computeHoldingMetrics();
+      let gHoldTransfer = 0;
+      appState.units.forEach(u => {
+        gHoldTransfer += computeUnitMetrics(u.id).holding;
+      });
+      document.getElementById('grpOpeningBalance').textContent = formatUSD(hm.opening);
+      document.getElementById('grpIncome').textContent = formatUSD(hm.income);
+      document.getElementById('grpExpense').textContent = formatUSD(hm.expense);
+      document.getElementById('grpHoldingProfit').textContent = formatUSD(gHoldTransfer);
+      document.getElementById('grpClosingCash').textContent = formatUSD(hm.closing);
+      renderWeeklyTrendChart();
+      renderEmployeeStatsTable(HOLDING_EMP_ID, 'groupEmpStatsBody');
+      renderHoldingSection();
+    }
+
     function renderConsolidationView() {
-      let gOpen = 0, gIn = 0, gOut = 0, gHold = 0, gClose = 0;
+      const hm = computeHoldingMetrics();
+      let gOpen = hm.opening, gIn = hm.income, gOut = hm.expense, gHold = 0, gClose = hm.closing;
       appState.units.forEach(u => {
         const m = computeUnitMetrics(u.id);
         gOpen += m.opening;
@@ -2352,7 +2376,10 @@
 
     // SALDO AWAL, CLOSE WEEK, EDIT/HAPUS UNIT
     function openOpeningModal() {
-      document.getElementById('openingInputsContainer').innerHTML = appState.units.map(u => {
+      const hVal = getHoldingOpeningBalance(appState.activeWeekNumber);
+      const holdingInputHtml = `<div class="pb-2 mb-2 border-b border-slate-800"><label class="block font-semibold text-emerald-400 mb-1">Brothers Ltd. (Main Company / HQ)</label>
+          <input type="number" step="0.01" data-open-unit="${HOLDING_EMP_ID}" value="${hVal}" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 font-mono-num text-white" /></div>`;
+      document.getElementById('openingInputsContainer').innerHTML = holdingInputHtml + appState.units.map(u => {
         const val = getUnitOpeningBalance(u.id, appState.activeWeekNumber);
         return `<div><label class="block font-medium text-slate-300 mb-1">${u.name}</label>
           <input type="number" step="0.01" data-open-unit="${u.id}" value="${val}" class="w-full rounded-lg bg-[#0a0c10] border border-slate-800 px-3 py-2 font-mono-num text-white" /></div>`;
@@ -2365,8 +2392,14 @@
       document.querySelectorAll('[data-open-unit]').forEach(el => {
         const uid = el.dataset.openUnit;
         const v = Number(el.value) || 0;
-        if (appState.openingMode === 'manual') appState.manualPeriodOpenings[`${appState.activeWeekNumber}:${uid}`] = v;
-        else { const u = appState.units.find(x => x.id === uid); if (u) u.openingBalance = v; }
+        if (appState.openingMode === 'manual') {
+          appState.manualPeriodOpenings[`${appState.activeWeekNumber}:${uid}`] = v;
+        } else if (uid === HOLDING_EMP_ID) {
+          appState.holdingOpeningBalance = v;
+        } else {
+          const u = appState.units.find(x => x.id === uid);
+          if (u) u.openingBalance = v;
+        }
       });
       saveState();
       closeOpeningModal();
@@ -2855,12 +2888,14 @@
           },
           (err) => {
             console.error('Cloud snapshot error:', err);
-            setStatus('Local Only', 'bg-rose-400');
+            const code = err?.code ? ` (${err.code})` : '';
+            setStatus(`Local Only${code}`, 'bg-rose-400');
           }
         );
       } catch (err) {
         console.error('Cloud init error:', err);
-        setStatus('Local Only', 'bg-slate-400');
+        const code = err?.code ? ` (${err.code})` : '';
+        setStatus(`Local Only${code}`, 'bg-slate-400');
       }
     })();
   </script>
