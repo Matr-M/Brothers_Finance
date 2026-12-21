@@ -1142,6 +1142,27 @@
     function switchToActiveWeek() {
       viewingArchiveWeekNumber = null;
       resetCurrentWeekRange();
+    }
+    function resetCurrentWeekRange() {
+      const meta = getCycleMeta();
+      const s = document.getElementById('filterStartDate');
+      const e = document.getElementById('filterEndDate');
+      if (s) s.value = meta.start || '';
+      if (e) e.value = meta.end || '';
+      renderAll();
+    }
+    function showAllDates() {
+      const s = document.getElementById('filterStartDate');
+      const e = document.getElementById('filterEndDate');
+      if (s) s.value = '';
+      if (e) e.value = '';
+      renderAll();
+    }
+    function setOpeningMode(mode) {
+      appState.openingMode = mode === 'manual' ? 'manual' : 'carryover';
+      saveState();
+      renderAll();
+    }
     function getHoldingOpeningBalance(weekNum = getCycleMeta().weekNumber) {
       if (appState.openingMode === 'manual') {
         const key = `${weekNum}:${HOLDING_EMP_ID}`;
